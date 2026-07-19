@@ -1,0 +1,276 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-ink-950: #070C16;
+  --color-ink-900: #0B1324;
+  --color-ink-800: #172033;
+  --color-slate-700: #3E485C;
+  --color-slate-600: #586174;
+  --color-slate-500: #737C8E;
+  --color-slate-400: #9AA2B1;
+  --color-slate-300: #C7CDD8;
+  --color-slate-200: #E0E4EB;
+  --color-slate-100: #EEF1F5;
+  --color-cloud-50: #F8FAFD;
+  --color-cloud: #F5F7FB;
+  --color-white: #FFFFFF;
+  --color-blue: #5267F5;
+  --color-blue-dark: #4054DE;
+  --color-aqua: #31C8C0;
+  --color-success: #2FA36B;
+  --color-warning: #D99A2B;
+  --color-danger: #C74C58;
+  --color-info: #3B82C4;
+  --font-heading: "Instrument Sans", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 4px 14px rgba(11, 19, 36, 0.06);
+  --shadow-md: 0 14px 40px rgba(11, 19, 36, 0.09);
+  --shadow-lg: 0 24px 70px rgba(11, 19, 36, 0.12);
+  --container-max: 1240px;
+  --ease-main: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-body text-[17px] leading-relaxed text-slate-600 antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading font-semibold text-ink-900;
+    letter-spacing: 0;
+  }
+
+  a {
+    @apply transition-colors duration-150;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-4 ring-celato-blue/25;
+  }
+
+  ::selection {
+    @apply bg-celato-blue text-white;
+  }
+}
+
+@layer components {
+  .skip-link {
+    @apply fixed left-4 top-4 z-[100] -translate-y-20 rounded-button bg-white px-4 py-3 text-sm font-semibold text-ink-900 shadow-celatoMd transition-transform focus:translate-y-0;
+  }
+
+  .site-container {
+    @apply mx-auto w-full max-w-page px-5 md:px-7 lg:px-8;
+  }
+
+  .section {
+    @apply py-16 md:py-24 lg:py-28;
+  }
+
+  .section-compact {
+    @apply py-12 md:py-16 lg:py-20;
+  }
+
+  .eyebrow {
+    @apply mb-4 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[13px] font-semibold uppercase tracking-[0.04em] text-slate-700;
+  }
+
+  .eyebrow-dark {
+    @apply border-white/15 bg-white/10 text-white/80;
+  }
+
+  .display-xl {
+    @apply font-heading text-[46px] font-semibold leading-[1.02] text-ink-900 md:text-[62px] lg:text-[76px];
+  }
+
+  .display-lg {
+    @apply font-heading text-[40px] font-semibold leading-[1.04] text-ink-900 md:text-[52px] lg:text-[64px];
+  }
+
+  .section-title {
+    @apply font-heading text-[30px] font-semibold leading-tight text-ink-900 md:text-[36px] lg:text-[40px];
+  }
+
+  .lead {
+    @apply max-w-3xl text-[18px] leading-8 text-slate-600 md:text-[20px];
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-button px-5 py-3 text-[15px] font-semibold leading-none transition duration-150 ease-main focus-visible:ring-4;
+  }
+
+  .btn-primary {
+    @apply bg-celato-blue text-white shadow-celatoSm hover:-translate-y-0.5 hover:bg-celato-blue-dark hover:shadow-celatoMd;
+  }
+
+  .btn-secondary {
+    @apply border border-slate-200 bg-white text-ink-900 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-cloud-50;
+  }
+
+  .btn-dark-primary {
+    @apply bg-white text-ink-900 hover:bg-cloud;
+  }
+
+  .btn-dark-secondary {
+    @apply border border-white/20 bg-transparent text-white hover:border-white/40 hover:bg-white/10;
+  }
+
+  .card {
+    @apply h-full rounded-card border border-slate-200 bg-white p-6 shadow-celatoSm;
+  }
+
+  .feature-card {
+    @apply h-full rounded-panel border border-slate-200 bg-white p-6 shadow-celatoSm transition duration-200 ease-main hover:-translate-y-1 hover:shadow-celatoMd;
+  }
+
+  .dark-card {
+    @apply rounded-panel border border-white/10 bg-white/[0.06] p-6 text-white;
+  }
+
+  .nav-link {
+    @apply inline-flex min-h-11 items-center text-[15px] font-medium text-slate-700 hover:text-celato-blue;
+  }
+
+  .mobile-panel {
+    @apply fixed inset-x-0 top-[76px] z-40 hidden max-h-[calc(100vh-76px)] overflow-y-auto border-t border-slate-200 bg-white px-5 py-6 shadow-celatoLg lg:hidden;
+  }
+
+  .mobile-panel.is-open {
+    @apply block;
+  }
+
+  .status-pill {
+    @apply inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold;
+  }
+
+  .feature-card,
+  .card,
+  .audience-panel,
+  details {
+    @apply transition duration-200 ease-main;
+  }
+
+  .feature-card:hover,
+  .card:hover,
+  .audience-panel:hover,
+  details:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 44px rgba(11, 19, 36, 0.11);
+  }
+
+  .audience-panel:hover {
+    border-color: rgba(82, 103, 245, 0.28);
+  }
+
+  .scheme-image {
+    @apply relative overflow-hidden rounded-hero border border-slate-200 bg-white shadow-celatoLg;
+  }
+
+  .scheme-image img {
+    @apply block w-full object-cover;
+    aspect-ratio: 3 / 2;
+  }
+
+  .study-image {
+    @apply min-h-[520px] bg-ink-900 text-white;
+  }
+
+  .study-image img {
+    @apply h-full min-h-[520px];
+  }
+
+  .study-image::after {
+    content: "";
+    @apply absolute inset-0;
+    background: linear-gradient(90deg, rgba(11, 19, 36, 0.88), rgba(11, 19, 36, 0.55) 42%, rgba(11, 19, 36, 0.08));
+  }
+
+  .study-image figcaption {
+    @apply absolute left-6 top-6 z-10 max-w-2xl p-2 md:left-10 md:top-10;
+  }
+
+  .study-image h2 {
+    @apply text-[30px] leading-tight text-white md:text-[42px];
+  }
+
+  .study-image p {
+    @apply mt-5 text-base leading-7 text-white/75 md:text-lg md:leading-8;
+  }
+
+  .study-image span {
+    @apply mt-5 inline-flex rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-semibold text-white/80;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 420ms var(--ease-main), transform 420ms var(--ease-main);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .form-field {
+    @apply mt-2 w-full rounded-button border border-slate-300 bg-white px-4 py-3 text-[15px] text-ink-900 shadow-sm transition focus:border-celato-blue focus:ring-4 focus:ring-celato-blue/15;
+  }
+
+  .form-label {
+    @apply text-sm font-semibold text-ink-900;
+  }
+
+}
+
+@layer utilities {
+  .bg-governed {
+    background:
+      radial-gradient(circle at 20% 0%, rgba(82, 103, 245, 0.12), transparent 32%),
+      radial-gradient(circle at 92% 16%, rgba(49, 200, 192, 0.12), transparent 28%),
+      linear-gradient(180deg, #FFFFFF 0%, #F8FAFD 100%);
+  }
+
+  .bg-dark-flow {
+    background:
+      radial-gradient(circle at 10% 10%, rgba(82, 103, 245, 0.2), transparent 28%),
+      radial-gradient(circle at 90% 0%, rgba(49, 200, 192, 0.16), transparent 30%),
+      #0B1324;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

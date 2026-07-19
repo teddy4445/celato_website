@@ -1,105 +1,79 @@
-// Mobile menu
-const menuBtn = document.getElementById('menuBtn');
-const mobileMenu = document.getElementById('mobileMenu');
-menuBtn?.addEventListener('click', () => {
-  const isOpen = !mobileMenu.classList.contains('hidden');
-  mobileMenu.classList.toggle('hidden');
-  menuBtn.setAttribute('aria-expanded', String(!isOpen));
+const menuButton = document.querySelector("[data-mobile-toggle]");
+const mobileMenu = document.querySelector("[data-mobile-menu]");
+
+menuButton?.addEventListener("click", () => {
+  const nextState = !mobileMenu.classList.contains("is-open");
+  mobileMenu.classList.toggle("is-open", nextState);
+  menuButton.setAttribute("aria-expanded", String(nextState));
 });
 
-// Reveal on scroll
-const revealEls = Array.from(document.querySelectorAll('.reveal'));
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) e.target.classList.add('is-visible');
-  });
-}, { threshold: 0.12 });
-revealEls.forEach(el => io.observe(el));
-
-// Animated counters (run once when any .stat first appears)
-let countersRan = false;
-function animateNumber(el, to, suffix = '') {
-  const duration = 1100;
-  const start = performance.now();
-  const from = 0;
-
-  function tick(now) {
-    const t = Math.min(1, (now - start) / duration);
-    // Ease out cubic
-    const eased = 1 - Math.pow(1 - t, 3);
-    const val = Math.round(from + (to - from) * eased);
-    el.textContent = val.toLocaleString() + suffix;
-    if (t < 1) requestAnimationFrame(tick);
+mobileMenu?.addEventListener("click", (event) => {
+  if (event.target.closest("a")) {
+    mobileMenu.classList.remove("is-open");
+    menuButton?.setAttribute("aria-expanded", "false");
   }
-  requestAnimationFrame(tick);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && mobileMenu?.classList.contains("is-open")) {
+    mobileMenu.classList.remove("is-open");
+    menuButton?.setAttribute("aria-expanded", "false");
+    menuButton?.focus();
+  }
+});
+
+const revealElements = Array.from(document.querySelectorAll(".reveal"));
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (prefersReducedMotion) {
+  revealElements.forEach((element) => element.classList.add("is-visible"));
+} else {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+
+  revealElements.forEach((element) => observer.observe(element));
 }
 
-const statObserver = new IntersectionObserver((entries) => {
-  if (countersRan) return;
-  const hit = entries.some(e => e.isIntersecting);
-  if (!hit) return;
+document.querySelectorAll("[data-static-form]").forEach((form) => {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
 
-  countersRan = true;
-  document.querySelectorAll('[data-count]').forEach(node => {
-    const to = Number(node.getAttribute('data-count') || '0');
-    const suffix = node.getAttribute('data-suffix') || '';
-    animateNumber(node, to, suffix);
-  });
-}, { threshold: 0.25 });
-
-document.querySelectorAll('.stat').forEach(el => statObserver.observe(el));
-
-// Simple "sparkline" animation for the market card bars
-function animateBars() {
-  document.querySelectorAll('[data-bar]').forEach((bar, i) => {
-    const pct = Number(bar.getAttribute('data-bar') || '0');
-    bar.style.height = '0%';
-    setTimeout(() => {
-      bar.style.height = pct + '%';
-      bar.style.transition = 'height 900ms ease';
-    }, 150 + i * 120);
-  });
-}
-const barObserver = new IntersectionObserver((entries) => {
-  const hit = entries.some(e => e.isIntersecting);
-  if (hit) {
-    animateBars();
-    barObserver.disconnect();
-  }
-}, { threshold: 0.25 });
-
-const barsCard = document.getElementById('barsCard');
-if (barsCard) barObserver.observe(barsCard);
-
-// Smooth-scroll for internal nav
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', (e) => {
-    const href = a.getAttribute('href');
-    if (!href || href === '#') return;
-    const target = document.querySelector(href);
-    if (!target) return;
-
-    e.preventDefault();
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-    // Close mobile menu after click
-    if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
-      mobileMenu.classList.add('hidden');
-      menuBtn?.setAttribute('aria-expanded', 'false');
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
     }
+
+    form.querySelector("[data-form-success]")?.classList.remove("hidden");
+    form.reset();
   });
 });
 
-// Demo form stub (no backend)
-const demoForm = document.getElementById('demoForm');
-demoForm?.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const ok = document.getElementById('formOk');
-  ok?.classList.remove('hidden');
-  setTimeout(() => ok?.classList.add('hidden'), 3500);
-  demoForm.reset();
+const filterGroup = document.querySelector("[data-filter-group]");
+const filterButtons = Array.from(document.querySelectorAll("[data-filter]"));
+const filterCards = Array.from(document.querySelectorAll("[data-card-category]"));
+
+filterGroup?.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-filter]");
+  if (!button) return;
+
+  const filter = button.dataset.filter;
+  filterButtons.forEach((item) => {
+    const active = item === button;
+    item.classList.toggle("btn-primary", active);
+    item.classList.toggle("btn-secondary", !active);
+  });
+
+  filterCards.forEach((card) => {
+    card.hidden = filter !== "All" && card.dataset.cardCategory !== filter;
+  });
 });
 
-// Footer year
-const yearEl = document.getElementById('year');
-if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+document.querySelectorAll("[data-year]").forEach((node) => {
+  node.textContent = String(new Date().getFullYear());
+});
