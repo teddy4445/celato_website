@@ -1771,6 +1771,26 @@ h3 {
   color: rgba(255, 255, 255, 0.76);
 }
 
+.location-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.location-strip span {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.82);
+  padding: 7px 11px;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
 .contact .eyebrow span {
   background: #75d6c4;
 }
@@ -2209,6 +2229,97 @@ h3 {
 
   .audience-selector {
     grid-template-columns: 1fr;
+  }
+
+  body {
+    text-align: center;
+  }
+
+  .hero-copy,
+  .section-heading,
+  .problem-sticky,
+  .hospital-intro,
+  .workspace-copy,
+  .contact-copy,
+  .architecture-detail,
+  .audience-panel,
+  .mock-panel {
+    text-align: center;
+  }
+
+  .hero-copy,
+  .section-heading p,
+  .hospital-intro p,
+  .problem-sticky p,
+  .workspace-copy p,
+  .contact-copy p,
+  .audience-panel p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .network-stage,
+  .bridge-visual-expanded,
+  .problem-figure,
+  .workspace-stage,
+  .product-state-visual,
+  .architecture-diagram {
+    display: none;
+  }
+
+  .hero-actions,
+  .location-strip,
+  .custodian-row {
+    justify-content: center;
+  }
+
+  .trust-rail div {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .stepper button,
+  .criterion,
+  .custodian-row,
+  .audit-feed span,
+  .field,
+  .privacy-note,
+  .form-helper,
+  .form-status,
+  .site-footer {
+    text-align: center;
+  }
+
+  .stepper button {
+    justify-content: center;
+  }
+
+  .field input,
+  .field textarea {
+    text-align: center;
+  }
+
+  .query-list {
+    display: inline-block;
+    padding-left: 20px;
+    text-align: left;
+  }
+
+  .custodian-row {
+    flex-wrap: wrap;
+  }
+
+  .custodian-row strong {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .audience-panel {
+    align-items: center;
+  }
+
+  .text-link {
+    justify-content: center;
   }
 }
 
