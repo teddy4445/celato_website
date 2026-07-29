@@ -1,523 +1,1025 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Celato.ai is federated healthcare data infrastructure for governed real-world evidence, local clinical-data execution, custodian approvals, reproducible query plans, and research-ready outputs without moving patient-level records." />
-  <meta name="keywords" content="federated healthcare data, real-world evidence, clinical data infrastructure, governed analytics, privacy-preserving AI, healthcare data custodians, cohort discovery, reproducible query plans" />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="author" content="Celato.ai" />
-  <meta name="theme-color" content="#eef6f5" />
-  <link rel="canonical" href="https://celato.ai/" />
-  <meta property="og:title" content="Celato.ai | Federated healthcare intelligence" />
-  <meta property="og:description" content="Run governed analysis where healthcare data lives. Keep patient-level records inside the custodian environment and return approved, traceable outputs." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://celato.ai/" />
-  <meta property="og:site_name" content="Celato.ai" />
-  <meta property="og:image" content="https://celato.ai/assets/problem-federated-figure.png" />
-  <meta property="og:image:alt" content="Federated healthcare data workflows converging through governance checkpoints" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Celato.ai | Federated healthcare intelligence" />
-  <meta name="twitter:description" content="Governed federated analysis for life-science teams and healthcare data custodians." />
-  <meta name="twitter:image" content="https://celato.ai/assets/problem-federated-figure.png" />
-  <title>Celato.ai | Federated healthcare intelligence</title>
-  <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
-  <link rel="manifest" href="assets/site.webmanifest" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700;750;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Celato.ai",
-      "url": "https://celato.ai/",
-      "description": "Federated healthcare data infrastructure for governed real-world evidence workflows and privacy-preserving local execution."
-    }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Celato — Run your study where the data lives</title>
+<meta name="description" content="Celato executes feasibility, cohort discovery and real-world evidence analyses inside hospital environments, including clinical notes. Patient-level records never move.">
+<meta name="theme-color" content="#0F766E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Crect width='56' height='56' rx='13' fill='%230A1628'/%3E%3Cpath d='M9 28H15' stroke='%23FFC24D' stroke-width='5' stroke-linecap='round'/%3E%3Crect x='20' y='14' width='6' height='28' rx='3' fill='%23fff'/%3E%3Cg stroke-linecap='round' stroke-width='5'%3E%3Cpath d='M33 20H42' stroke='%2399F6E4'/%3E%3Cpath d='M33 28H47' stroke='%232DD4BF'/%3E%3Cpath d='M33 36H39' stroke='%2314B8A6'/%3E%3C/g%3E%3C/svg%3E">
+<meta property="og:title" content="Celato — Run your study where the data lives">
+<meta property="og:description" content="Federated analytics platform. Governed answers from hospital data, without a data transfer.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A1628;
+  --ink-2:#1C2B41;
+  --muted:#5A6B7F;
+  --muted-2:#8A97A6;
+  --line:#E6EAF0;
+  --line-2:#F0F3F7;
+  --bg:#FFFFFF;
+  --bg-soft:#F8FAFC;
+  --indigo:#0F766E;
+  --indigo-d:#0B5C56;
+  --indigo-l:#EEF6F5;
+  --violet:#14B8A6;
+  --teal:#14B8A6;
+  --teal-l:#E6F7F5;
+  --coral:#FF6B5A;
+  --coral-l:#FFF0EE;
+  --amber:#FFB020;
+  --amber-l:#FFF6E5;
+  --radius:14px;
+  --shadow-sm:0 1px 2px rgba(10,22,40,.05), 0 1px 3px rgba(10,22,40,.04);
+  --shadow:0 4px 12px rgba(10,22,40,.06), 0 1px 3px rgba(10,22,40,.04);
+  --shadow-lg:0 24px 48px -12px rgba(10,22,40,.14), 0 4px 12px rgba(10,22,40,.05);
+  --max:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  font-size:16px;line-height:1.6;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---------- type ---------- */
+h1,h2,h3,h4{margin:0;letter-spacing:-.022em;line-height:1.15;font-weight:650}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--indigo);margin:0 0 18px}
+.h1{font-size:clamp(38px,5.2vw,60px);line-height:1.06;letter-spacing:-.035em;font-weight:700}
+.h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em}
+.h3{font-size:20px;letter-spacing:-.015em}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--muted);line-height:1.6;font-weight:400}
+.small{font-size:14px;color:var(--muted)}
+.section{padding:96px 0}
+.section-head{max-width:680px;margin-bottom:52px}
+.section-head .lede{margin-top:18px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;
+  padding:12px 20px;border-radius:9px;border:1px solid transparent;cursor:pointer;
+  transition:transform .12s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+  white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--indigo);color:#fff;box-shadow:0 1px 2px rgba(15,118,110,.3), 0 4px 12px -2px rgba(15,118,110,.35)}
+.btn-primary:hover{background:var(--indigo-d);box-shadow:0 2px 4px rgba(15,118,110,.3), 0 8px 20px -4px rgba(15,118,110,.4)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:var(--shadow-sm)}
+.btn-ghost:hover{border-color:#CFD7E3;box-shadow:var(--shadow)}
+.btn-dark{background:#fff;color:var(--ink)}
+.btn-dark:hover{background:#EEF6F5}
+.btn-outline-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.28)}
+.btn-outline-light:hover{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.06)}
+.arrow{transition:transform .18s ease}
+.btn:hover .arrow{transform:translateX(3px)}
+.link{color:var(--indigo);font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.link:hover{color:var(--indigo-d)}
+
+/* ---------- nav ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);
+  backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid transparent;transition:border-color .2s ease, box-shadow .2s ease}
+header.stuck{border-color:var(--line);box-shadow:0 1px 3px rgba(10,22,40,.04)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:32px}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{font-size:14.5px;font-weight:500;color:var(--ink-2);transition:color .15s}
+.nav-links a:hover{color:var(--indigo)}
+.nav-cta{display:flex;align-items:center;gap:14px}
+.menu-btn{display:none;background:none;border:0;padding:8px;cursor:pointer}
+@media(max-width:920px){
+  .nav-links{display:none}
+  .nav-links.open{display:flex;position:absolute;top:70px;left:0;right:0;background:#fff;
+    flex-direction:column;align-items:flex-start;gap:0;padding:8px 28px 20px;border-bottom:1px solid var(--line)}
+  .nav-links.open a{padding:12px 0;width:100%;border-bottom:1px solid var(--line-2)}
+  .menu-btn{display:block}
+  .nav-cta .btn-ghost{display:none}
+}
+
+/* ---------- splash (first screen) ---------- */
+.splash{position:relative;min-height:100vh;min-height:100svh;background:var(--ink);color:#fff;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  overflow:hidden;padding:120px 0 96px;text-align:center;
+  background-image:
+    radial-gradient(900px 460px at 20% 12%, rgba(15,118,110,.45), transparent 62%),
+    radial-gradient(760px 420px at 84% 78%, rgba(20,184,166,.28), transparent 60%);
+  background-size:cover;background-position:center}
+.splash-photo{position:absolute;inset:0;z-index:0;
+  background-image:url('assets/hero.jpg');
+  background-image:image-set(url('assets/hero.webp') type('image/webp'), url('assets/hero.jpg') type('image/jpeg'));
+  background-image:-webkit-image-set(url('assets/hero.webp') type('image/webp'), url('assets/hero.jpg') type('image/jpeg'));
+  background-size:cover;background-position:center 46%;
+  filter:saturate(.88) contrast(1.02);
+  transform:scale(1.02)}
+.splash-scrim{position:absolute;inset:0;z-index:1;
+  background:
+    linear-gradient(180deg, rgba(6,18,32,.86) 0%, rgba(6,18,32,.66) 42%, rgba(6,18,32,.92) 100%),
+    linear-gradient(115deg, rgba(11,92,86,.58) 0%, rgba(10,22,40,.30) 52%, rgba(20,184,166,.24) 100%),
+    radial-gradient(120% 80% at 50% 46%, rgba(6,18,32,.30) 0%, rgba(6,18,32,.62) 100%)}
+.splash .wrap{position:relative;z-index:2}
+.splash-eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:600;
+  letter-spacing:.11em;text-transform:uppercase;color:#7FE7D8;
+  border:1px solid rgba(127,231,216,.32);background:rgba(20,184,166,.14);
+  backdrop-filter:blur(6px);
+  padding:7px 14px;border-radius:100px;margin-bottom:30px}
+.splash h1{font-size:clamp(34px,5.8vw,70px);line-height:1.04;letter-spacing:-.035em;font-weight:700;
+  max-width:17ch;margin:0 auto;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.splash h1 em{font-style:normal;color:#5EEAD4}
+.splash p.lede{color:rgba(255,255,255,.80);margin:26px auto 0;max-width:58ch;
+  text-shadow:0 1px 20px rgba(0,0,0,.4)}
+.splash-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.splash-facts{display:flex;gap:12px 40px;justify-content:center;flex-wrap:wrap;margin-top:48px;
+  padding-top:26px;border-top:1px solid rgba(255,255,255,.14);max-width:840px;margin-left:auto;margin-right:auto}
+.splash-facts span{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:500;color:rgba(255,255,255,.72)}
+.scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.scroll-cue svg{animation:bob 1.9s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(5px);opacity:1}}
+@media(max-width:760px){
+  .splash{padding:104px 0 88px}
+  .splash-facts{margin-top:34px;gap:10px 24px}
+  .scroll-cue{display:none}
+}
+@media(prefers-reduced-motion:reduce){.scroll-cue svg{animation:none}}
+
+/* nav over the dark splash */
+header.on-dark{background:transparent;box-shadow:none;border-color:transparent;
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+header.on-dark .nav-links a{color:rgba(255,255,255,.82)}
+header.on-dark .nav-links a:hover{color:#fff}
+header.on-dark .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3);box-shadow:none}
+header.on-dark .btn-ghost:hover{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.08)}
+header.on-dark .btn-primary{background:#fff;color:var(--ink);box-shadow:none}
+header.on-dark .btn-primary:hover{background:#EEF6F5}
+header.on-dark .menu-btn svg{stroke:#fff}
+.logo-on-dark{display:none}
+header.on-dark .logo-on-light{display:none}
+header.on-dark .logo-on-dark{display:block}
+@media(max-width:920px){header.on-dark .nav-links.open{background:var(--ink)}
+  header.on-dark .nav-links.open a{border-bottom-color:rgba(255,255,255,.1)}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;padding:80px 0 0}
+.hero::before{content:"";position:absolute;inset:-200px 0 auto 0;height:640px;z-index:-1;
+  background:
+    radial-gradient(680px 300px at 18% 22%, rgba(15,118,110,.10), transparent 62%),
+    radial-gradient(520px 260px at 78% 12%, rgba(20,184,166,.10), transparent 60%),
+    radial-gradient(420px 240px at 55% 40%, rgba(13,148,136,.07), transparent 62%);
+  filter:blur(6px)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:60px;align-items:center}
+.hero p.lede{margin:22px 0 34px;max-width:520px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero-note{margin-top:20px;font-size:13.5px;color:var(--muted-2)}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr;gap:44px}.hero{padding-top:56px}}
+
+/* trust strip */
+.trust{border-top:1px solid var(--line);margin-top:84px;padding:26px 0 0}
+.trust-row{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center}
+.trust-item{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--muted);font-weight:500}
+.dot{width:7px;height:7px;border-radius:50%;flex:none}
+
+/* ---------- cards ---------- */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:900px){.grid-3{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;
+  transition:box-shadow .22s ease, transform .22s ease, border-color .22s ease}
+.card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px);border-color:#DCE3EC}
+.card h3{margin:18px 0 10px}
+.card p{margin:0;color:var(--muted);font-size:15px;line-height:1.62}
+.ico{width:42px;height:42px;border-radius:11px;display:grid;place-items:center}
+
+/* ---------- use cases ---------- */
+.uc{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.uc-row{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch;border-bottom:1px solid var(--line)}
+.uc-row:last-child{border-bottom:0}
+.uc-copy{padding:44px}
+.uc-visual{background:var(--bg-soft);border-left:1px solid var(--line);padding:36px;display:grid;place-items:center}
+.uc-row:nth-child(even) .uc-copy{order:2}
+.uc-row:nth-child(even) .uc-visual{order:1;border-left:0;border-right:1px solid var(--line)}
+.uc-tag{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;letter-spacing:.07em;
+  text-transform:uppercase;padding:5px 10px;border-radius:6px;margin-bottom:16px}
+.uc-copy p{color:var(--muted);font-size:15.5px;margin:12px 0 20px;max-width:440px}
+.uc-list{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-direction:column;gap:9px}
+.uc-list li{display:flex;gap:10px;font-size:14.5px;color:var(--ink-2)}
+.uc-list svg{flex:none;margin-top:4px}
+@media(max-width:900px){
+  .uc-row{grid-template-columns:1fr}
+  .uc-copy{padding:34px 26px}
+  .uc-visual{border-left:0;border-top:1px solid var(--line);padding:28px}
+  .uc-row:nth-child(even) .uc-copy{order:1}
+  .uc-row:nth-child(even) .uc-visual{order:2;border-right:0;border-top:1px solid var(--line)}
+}
+
+/* ---------- steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.step{padding:32px 26px;border-right:1px solid var(--line);position:relative;background:#fff}
+.step:last-child{border-right:0}
+.step-n{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--indigo);margin-bottom:14px}
+.step h4{font-size:16.5px;margin-bottom:8px}
+.step p{margin:0;font-size:14px;color:var(--muted);line-height:1.6}
+@media(max-width:900px){.steps{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}}
+
+/* ---------- governed bridge (animated) ---------- */
+.bridge{margin-top:44px;border:1px solid var(--line);border-radius:18px;background:#fff;
+  box-shadow:var(--shadow-lg);overflow:hidden}
+.bridge-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:20px 26px 0}
+.bridge-head h3{font-size:19px;letter-spacing:-.02em;margin:0}
+.bridge-head span{font-size:13px;color:var(--muted)}
+.bridge-stage{padding:8px 22px 4px}
+.bridge-cap{display:flex;gap:10px;align-items:flex-start;
+  padding:0 26px 20px;font-size:13.5px;color:var(--muted);line-height:1.6}
+.bridge-cap svg{flex:none;margin-top:3px}
+.bridge-tags{display:flex;flex-wrap:wrap;gap:8px;padding:16px 26px;
+  border-top:1px solid var(--line);background:var(--bg-soft)}
+.btag{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;
+  color:var(--muted);background:#fff;border:1px solid var(--line);
+  border-radius:100px;padding:6px 12px;
+  animation:btagpulse 6.4s ease-in-out infinite}
+.btag i{width:6px;height:6px;border-radius:50%;background:#CBD5DF;display:block;
+  animation:btagdot 6.4s ease-in-out infinite}
+.btag:nth-child(1),.btag:nth-child(1) i{animation-delay:0s}
+.btag:nth-child(2),.btag:nth-child(2) i{animation-delay:.5s}
+.btag:nth-child(3),.btag:nth-child(3) i{animation-delay:1s}
+.btag:nth-child(4),.btag:nth-child(4) i{animation-delay:1.5s}
+.btag:nth-child(5),.btag:nth-child(5) i{animation-delay:2s}
+@keyframes btagpulse{
+  0%,72%,100%{border-color:var(--line);color:var(--muted);background:#fff}
+  6%,16%{border-color:#BFE0DB;color:var(--indigo-d);background:var(--indigo-l)}
+}
+@keyframes btagdot{
+  0%,72%,100%{background:#CBD5DF}
+  6%,16%{background:var(--teal)}
+}
+@media(prefers-reduced-motion:reduce){.btag,.btag i{animation:none}}
+@media(max-width:760px){
+  .bridge-head{padding:18px 20px 0}
+  .bridge-stage{padding:6px 12px 0}
+  .bridge-cap,.bridge-tags{padding-left:20px;padding-right:20px}
+}
+
+/* ---------- dark band ---------- */
+.dark-band{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.dark-band::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(700px 340px at 82% 8%, rgba(15,118,110,.30), transparent 60%),
+             radial-gradient(500px 300px at 8% 92%, rgba(20,184,166,.20), transparent 62%)}
+.dark-band .wrap{position:relative}
+.dark-band .lede{color:rgba(255,255,255,.68)}
+.dark-band .eyebrow{color:#8FCDFA}
+.d-card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:28px;
+  transition:background .2s ease, border-color .2s ease}
+.d-card:hover{background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.2)}
+.d-card h3{font-size:17.5px;margin-bottom:9px}
+.d-card p{margin:0;color:rgba(255,255,255,.62);font-size:14.5px;line-height:1.62}
+
+/* ---------- governance ---------- */
+.gov{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+@media(max-width:900px){.gov{grid-template-columns:1fr;gap:36px}}
+.gov-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column}
+.gov-list li{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.gov-list li:last-child{border-bottom:0}
+.gov-list strong{display:block;font-size:15.5px;font-weight:600;margin-bottom:3px}
+.gov-list span{font-size:14.5px;color:var(--muted);line-height:1.6}
+.check{flex:none;margin-top:3px}
+
+/* ---------- CTA / form ---------- */
+.cta{background:var(--bg-soft);border-top:1px solid var(--line)}
+.cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+@media(max-width:900px){.cta-grid{grid-template-columns:1fr;gap:40px}}
+.form-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px;box-shadow:var(--shadow-lg)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:22px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:block;text-align:center;font-size:13.5px;font-weight:600;padding:10px 6px;border-radius:9px;
+  border:1px solid var(--line);cursor:pointer;color:var(--muted);transition:all .16s ease;background:#fff}
+.seg input:checked + label{background:var(--indigo-l);border-color:#9BD6CF;color:var(--indigo-d)}
+.seg label:hover{border-color:#CFD7E3}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:7px;color:var(--ink-2)}
+.field input,.field textarea{width:100%;font:inherit;font-size:15px;padding:11px 13px;border:1px solid var(--line);
+  border-radius:9px;background:#fff;color:var(--ink);transition:border-color .15s, box-shadow .15s}
+.field textarea{resize:vertical;min-height:92px}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 3px rgba(15,118,110,.14)}
+.form-card .btn{width:100%;justify-content:center;margin-top:6px}
+.fineprint{font-size:12.5px;color:var(--muted-2);margin:14px 0 0;line-height:1.55}
+.promise{display:flex;gap:12px;padding:16px;background:var(--teal-l);border-radius:11px;margin-bottom:26px}
+.promise p{margin:0;font-size:14px;color:#0A5F57;line-height:1.55}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:44px 0;background:#fff}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.foot-links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+.foot-links a:hover{color:var(--indigo)}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
 </head>
-
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header" data-header>
-    <nav class="nav-shell" aria-label="Primary navigation">
-      <a class="brand-link" href="#top" aria-label="Celato.ai home">
-        <img src="assets/logo.png" alt="Celato.ai" width="168" height="52" />
+<a class="sr-only" href="#main">Skip to content</a>
+
+<!-- ============ NAV ============ -->
+<header id="top">
+  <div class="wrap">
+    <nav class="nav">
+      <a href="#top" aria-label="Celato home">
+        <svg class="logo-on-light" width="140" height="31" viewBox="0 0 246 54" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Celato">
+          <path d="M4 27 H16" stroke="#FFB020" stroke-width="6" stroke-linecap="round"/>
+          <rect x="24" y="8" width="7" height="38" rx="3.5" fill="#0A1628"/>
+          <g stroke-linecap="round" stroke-width="6">
+            <path d="M41 14 H62" stroke="#5EEAD4"/>
+            <path d="M41 27 H72" stroke="#0F766E"/>
+            <path d="M41 40 H56" stroke="#0D9488"/>
+          </g>
+          <text x="90" y="36" font-family="Inter,-apple-system,Segoe UI,sans-serif" font-size="27" font-weight="650" letter-spacing="-.7" fill="#0A1628">celato</text>
+        </svg>
+        <svg class="logo-on-dark" width="140" height="31" viewBox="0 0 246 54" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Celato">
+          <path d="M4 27 H16" stroke="#FFC24D" stroke-width="6" stroke-linecap="round"/>
+          <rect x="24" y="8" width="7" height="38" rx="3.5" fill="#FFFFFF"/>
+          <g stroke-linecap="round" stroke-width="6">
+            <path d="M41 14 H62" stroke="#99F6E4"/>
+            <path d="M41 27 H72" stroke="#14B8A6"/>
+            <path d="M41 40 H56" stroke="#2DD4BF"/>
+          </g>
+          <text x="90" y="36" font-family="Inter,-apple-system,Segoe UI,sans-serif" font-size="27" font-weight="650" letter-spacing="-.7" fill="#FFFFFF">celato</text>
+        </svg>
       </a>
+      <div class="nav-links" id="navlinks">
+        <a href="#sponsors">For sponsors</a>
+        <a href="#how">How it works</a>
+        <a href="#hospitals">For hospitals</a>
+        <a href="#governance">Governance</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-ghost" href="#contact">Talk to us</a>
+        <a class="btn btn-primary" href="#contact">Request a demo <span class="arrow">→</span></a>
+        <button class="menu-btn" id="menubtn" aria-label="Menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A1628" stroke-width="2" stroke-linecap="round">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
 
-      <div class="nav-links" data-nav-links>
-        <a href="#bridge" data-section-link>Bridge</a>
-        <a href="#problem" data-section-link>Problem</a>
-        <a href="#hospitals" data-section-link>Hospitals</a>
-        <a href="#architecture" data-section-link>Architecture</a>
+<main id="main">
+
+<!-- ============ SPLASH ============ -->
+<!--
+  HERO PHOTO — assets/hero.jpg (+ assets/hero.webp, served first where supported)
+  To swap it, replace those two files. Source is 1280x720; for retina displays a
+  2400px-wide version of the same shot would render noticeably sharper.
+  The dark teal scrim above it is what keeps the headline readable — if you change
+  to a darker photo, lighten the first gradient in .splash-scrim.
+-->
+<section class="splash" id="splash">
+  <div class="splash-photo" role="img" aria-label="Pharmaceutical researchers analysing clinical data in a laboratory"></div>
+  <div class="splash-scrim"></div>
+
+  <div class="wrap">
+    <span class="splash-eyebrow">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 7v5l3 2"/></svg>
+      Federated analytics platform
+    </span>
+    <h1>Bring the query to the data,<br><em>not the data to the query.</em></h1>
+    <p class="lede">Celato runs governed analyses inside the hospitals that hold the records — clinical notes included. Patient-level data never moves. Only approved evidence comes back.</p>
+    <div class="splash-actions">
+      <a class="btn btn-dark" href="#contact">Request a demo <span class="arrow">→</span></a>
+      <a class="btn btn-outline-light" href="#problem">See how it works</a>
+    </div>
+
+    <div class="splash-facts">
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>No patient-level data transfer</span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Custodian approval on every query</span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Reproducible and fully audited</span>
+    </div>
+  </div>
+
+  <a class="scroll-cue" href="#problem" aria-label="Scroll to content">
+    Scroll
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/></svg>
+  </a>
+</section>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Federated analytics platform</p>
+        <h1 class="h1">Run your study<br>where the data lives.</h1>
+        <p class="lede">Celato executes feasibility, cohort discovery and real-world evidence analyses inside the hospitals that hold the records — clinical notes included. Patient-level data never moves. You get governed, reproducible answers in weeks.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Request a demo <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <p class="hero-note">No data transfer. No site-by-site export agreements. Full audit trail.</p>
       </div>
 
-      <a class="nav-cta" href="#contact">
-        Request a demo
-        <span aria-hidden="true">→</span>
-      </a>
+      <div>
+        <svg viewBox="0 0 520 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="heroT heroD" style="width:100%;height:auto">
+          <title id="heroT">How a Celato query runs</title>
+          <desc id="heroD">A research question is planned by Celato, approved by each hospital, executed locally inside the hospital boundary, and returns aggregate results only.</desc>
+          <defs>
+            <filter id="cs" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0A1628" flood-opacity=".07"/>
+            </filter>
+            <marker id="ar" markerWidth="7" markerHeight="7" refX="5.2" refY="3" orient="auto">
+              <path d="M0 0 L6 3 L0 6 z" fill="#B6BFCE"/>
+            </marker>
+          </defs>
 
-      <button class="menu-button" type="button" data-menu-button aria-expanded="false" aria-controls="mobile-menu">
-        <span class="sr-only">Open navigation menu</span>
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </nav>
+          <g filter="url(#cs)">
+            <rect x="16" y="24" width="200" height="86" rx="12" fill="#fff" stroke="#E6EAF0"/>
+          </g>
+          <rect class="anim" x="16" y="24" width="200" height="86" rx="12" fill="none" stroke="#FFB020" stroke-width="1.4" opacity="0">
+            <animate attributeName="opacity" values="0;.6;0" keyTimes="0;.2;1" dur="2.8s" repeatCount="indefinite" begin="0s"/>
+          </rect>
+          <text x="34" y="50" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" fill="#0F766E" letter-spacing=".9">YOUR QUESTION</text>
+          <text x="34" y="72" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#0A1628">How many eligible</text>
+          <text x="34" y="90" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#0A1628">patients, and where?</text>
 
-    <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
-      <a href="#bridge">Bridge</a>
-      <a href="#problem">Problem</a>
-      <a href="#hospitals">Hospitals</a>
-      <a href="#architecture">Architecture</a>
-      <a href="#contact">Request a demo</a>
+          <path d="M116 112 L116 140" stroke="#B6BFCE" stroke-width="1.6" marker-end="url(#ar)"/>
+
+          <g filter="url(#cs)">
+            <rect x="16" y="146" width="200" height="72" rx="12" fill="#0A1628"/>
+          </g>
+          <g transform="translate(34,166)">
+            <g transform="scale(.36)" stroke-linecap="round" stroke-width="5.5">
+              <path d="M0 27 H10" stroke="#FFC24D"/>
+              <rect x="17" y="10" width="6" height="34" rx="3" fill="#FFFFFF" stroke="none"/>
+              <path d="M32 16 H50" stroke="#99F6E4"/>
+              <path d="M32 27 H58" stroke="#14B8A6"/>
+              <path d="M32 38 H44" stroke="#2DD4BF"/>
+            </g>
+          </g>
+          <text x="58" y="176" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="#fff">Reproducible query plan</text>
+          <text x="58" y="196" font-family="Inter,sans-serif" font-size="11.5" fill="rgba(255,255,255,.6)">Versioned · policy-checked · audited</text>
+
+          <rect x="258" y="24" width="246" height="270" rx="16" fill="#F8FAFC" stroke="#DCE3EC" stroke-dasharray="5 4"/>
+          <text x="276" y="48" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" fill="#8A97A6" letter-spacing=".9">HOSPITAL BOUNDARY</text>
+
+          <g filter="url(#cs)"><rect x="276" y="62" width="210" height="58" rx="10" fill="#fff" stroke="#E6EAF0"/></g>
+          <circle cx="298" cy="91" r="6" fill="#14B8A6"/>
+          <circle class="anim" cx="298" cy="91" r="6" fill="none" stroke="#14B8A6" stroke-width="1.6">
+            <animate attributeName="r" values="6;13" dur="2.8s" repeatCount="indefinite" begin=".9s"/>
+            <animate attributeName="opacity" values=".7;0" dur="2.8s" repeatCount="indefinite" begin=".9s"/>
+          </circle>
+          <text x="314" y="87" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="#0A1628">Site A · approved</text>
+          <text x="314" y="104" font-family="Inter,sans-serif" font-size="11" fill="#8A97A6">Executed locally</text>
+
+          <g filter="url(#cs)"><rect x="276" y="130" width="210" height="58" rx="10" fill="#fff" stroke="#E6EAF0"/></g>
+          <circle cx="298" cy="159" r="6" fill="#14B8A6"/>
+          <circle class="anim" cx="298" cy="159" r="6" fill="none" stroke="#14B8A6" stroke-width="1.6">
+            <animate attributeName="r" values="6;13" dur="2.8s" repeatCount="indefinite" begin="1.25s"/>
+            <animate attributeName="opacity" values=".7;0" dur="2.8s" repeatCount="indefinite" begin="1.25s"/>
+          </circle>
+          <text x="314" y="155" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="#0A1628">Site B · approved</text>
+          <text x="314" y="172" font-family="Inter,sans-serif" font-size="11" fill="#8A97A6">Notes + structured records</text>
+
+          <g filter="url(#cs)"><rect x="276" y="198" width="210" height="58" rx="10" fill="#fff" stroke="#E6EAF0"/></g>
+          <circle cx="298" cy="227" r="6" fill="#FFB020">
+            <animate class="anim" attributeName="opacity" values="1;.35;1" dur="2.2s" repeatCount="indefinite"/>
+          </circle>
+          <text x="314" y="223" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="#0A1628">Site C · in review</text>
+          <text x="314" y="240" font-family="Inter,sans-serif" font-size="11" fill="#8A97A6">Custodian approval pending</text>
+
+          <text x="276" y="278" font-family="Inter,sans-serif" font-size="11" fill="#8A97A6">Raw patient records never leave this boundary</text>
+
+          <path id="hc1" d="M216 182 C240 182 240 91 274 91" stroke="#C9CFE4" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+          <path id="hc2" d="M216 182 C240 182 240 159 274 159" stroke="#C9CFE4" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+          <path id="hc3" d="M216 182 C240 182 240 227 274 227" stroke="#C9CFE4" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+
+          <g class="anim">
+            <circle r="4.5" fill="#FFB020" opacity="0">
+              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.82;1" dur="2.8s" repeatCount="indefinite" begin="0s"/>
+              <animateMotion dur="2.8s" repeatCount="indefinite" begin="0s"><mpath href="#hc1" xlink:href="#hc1"/></animateMotion>
+            </circle>
+            <circle r="4.5" fill="#FFB020" opacity="0">
+              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.82;1" dur="2.8s" repeatCount="indefinite" begin=".35s"/>
+              <animateMotion dur="2.8s" repeatCount="indefinite" begin=".35s"><mpath href="#hc2" xlink:href="#hc2"/></animateMotion>
+            </circle>
+            <circle r="4.5" fill="#FFB020" opacity="0">
+              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.82;1" dur="2.8s" repeatCount="indefinite" begin=".7s"/>
+              <animateMotion dur="2.8s" repeatCount="indefinite" begin=".7s"><mpath href="#hc3" xlink:href="#hc3"/></animateMotion>
+            </circle>
+
+            <circle r="4" fill="#14B8A6" opacity="0">
+              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.82;1" dur="2.8s" repeatCount="indefinite" begin="1.5s"/>
+              <animateMotion dur="2.8s" repeatCount="indefinite" begin="1.5s" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#hc1" xlink:href="#hc1"/></animateMotion>
+            </circle>
+            <circle r="4" fill="#14B8A6" opacity="0">
+              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.82;1" dur="2.8s" repeatCount="indefinite" begin="1.85s"/>
+              <animateMotion dur="2.8s" repeatCount="indefinite" begin="1.85s" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#hc2" xlink:href="#hc2"/></animateMotion>
+            </circle>
+          </g>
+
+          <path d="M380 296 L380 322" stroke="#B6BFCE" stroke-width="1.6" marker-end="url(#ar)"/>
+          <circle class="anim" r="4" fill="#14B8A6" cx="380" opacity="0">
+            <animate attributeName="cy" values="296;322" dur="2.8s" repeatCount="indefinite" begin="2.2s"/>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="2.8s" repeatCount="indefinite" begin="2.2s"/>
+          </circle>
+
+          <g filter="url(#cs)"><rect x="150" y="328" width="330" height="58" rx="12" fill="#fff" stroke="#BFE5E0"/></g>
+          <rect x="150" y="328" width="4" height="58" rx="2" fill="#14B8A6"/>
+          <rect class="anim" x="150" y="328" width="330" height="58" rx="12" fill="none" stroke="#14B8A6" stroke-width="1.4" opacity="0">
+            <animate attributeName="opacity" values="0;.55;0" keyTimes="0;.25;1" dur="2.8s" repeatCount="indefinite" begin="2.6s"/>
+          </rect>
+          <text x="172" y="352" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" fill="#14B8A6" letter-spacing=".9">RETURNED TO YOU</text>
+          <text x="172" y="372" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#0A1628">Approved aggregate results only</text>
+        </svg>
+      </div>
     </div>
-  </header>
 
-  <main id="main">
-    <section class="hero section-panel" id="top" aria-labelledby="hero-title">
-      <div class="hero-grid">
-        <div class="hero-copy reveal">
-          <h1 id="hero-title">Bring the query to the data, not the data to the query.</h1>
-          <p class="hero-lede">
-            Celato.ai connects life-science teams to clinical and real-world data where it lives through secure, governed AI workflows. Hospitals gain a standardized, research-ready layer across structured and unstructured sources without moving sensitive patient-level records.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#product">
-              Explore product workflow
-              <span aria-hidden="true">&rarr;</span>
-            </a>
-            <a class="text-link" href="#hospitals">What hospitals get</a>
-          </div>
+    <div class="trust">
+      <div class="trust-row">
+        <span class="trust-item"><span class="dot" style="background:var(--teal)"></span>Piloted at a leading pediatric medical center</span>
+        <span class="trust-item"><span class="dot" style="background:var(--indigo)"></span>No patient-level data transfer</span>
+        <span class="trust-item"><span class="dot" style="background:var(--amber)"></span>Custodian approval on every query</span>
+        <span class="trust-item"><span class="dot" style="background:var(--coral)"></span>Reproducible, fully audited</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLEM ============ -->
+<section class="section" id="problem">
+  <div class="wrap">
+    <div class="section-head rv">
+      <p class="eyebrow">The gap</p>
+      <h2 class="h2">The patients you need are in data you can't reach.</h2>
+      <p class="lede">Claims and commercial real-world data sets miss what actually determines eligibility. The records that hold it sit inside hospitals — behind agreements that take longer to negotiate than the study takes to run.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card rv">
+        <div class="ico" style="background:var(--coral-l)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>
         </div>
+        <h3 class="h3">Invisible eligibility</h3>
+        <p>Biomarker status, prior lines of therapy and clinical rationale live in notes and reports — not in coded claims. Cohorts built without them are wrong before you start.</p>
+      </div>
+      <div class="card rv">
+        <div class="ico" style="background:var(--amber-l)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E08800" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </div>
+        <h3 class="h3">Access outlasts the question</h3>
+        <p>Site-by-site data-use agreements run for many months and frequently collapse on privacy grounds. By the time access clears, the decision has been made without the evidence.</p>
+      </div>
+      <div class="card rv">
+        <div class="ico" style="background:var(--indigo-l)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M19 9l-5 5-4-4-4 4"/></svg>
+        </div>
+        <h3 class="h3">Feasibility comes too late</h3>
+        <p>Protocols get committed before anyone knows whether the population exists. Enrollment failure is the most expensive way to discover the answer.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-        <div class="network-stage reveal" data-network-stage aria-label="Federated healthcare network visualization">
-          <div class="stage-texture" aria-hidden="true"></div>
-          <svg class="network-svg" viewBox="0 0 760 620" role="img" aria-labelledby="network-title network-desc">
-            <title id="network-title">Celato federated healthcare network</title>
-            <desc id="network-desc">A query travels from Celato orchestration to hospital environments. Raw data remains inside hospital boundaries while governed outputs return.</desc>
-            <defs>
-              <pattern id="fine-grid" width="28" height="28" patternUnits="userSpaceOnUse">
-                <path d="M 28 0 L 0 0 0 28" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.18"/>
-              </pattern>
-            </defs>
-            <rect x="20" y="18" width="720" height="584" rx="10" fill="url(#fine-grid)" opacity="0.45"/>
+<!-- ============ SPONSORS / USE CASES ============ -->
+<section class="section" id="sponsors" style="background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-head rv">
+      <p class="eyebrow">For sponsors</p>
+      <h2 class="h2">Three questions worth asking before you commit.</h2>
+      <p class="lede">Each runs as a governed query inside participating hospitals. You never receive patient-level data, and you never need to.</p>
+    </div>
 
-            <g class="orchestrator network-hotspot" tabindex="0" role="button" aria-label="Celato orchestration plans policy and audit steps" data-node="orchestrator">
-              <rect x="288" y="228" width="184" height="118" rx="12"/>
-              <path d="M318 264h124M318 292h78M318 320h112"/>
-              <circle cx="328" cy="320" r="4"/>
-              <text x="380" y="251" text-anchor="middle">Celato orchestration</text>
-              <text x="380" y="373" text-anchor="middle">policy, planning, audit</text>
+    <div class="uc rv">
+      <div class="uc-row">
+        <div class="uc-copy">
+          <span class="uc-tag" style="background:var(--indigo-l);color:var(--indigo-d)">01 · Feasibility &amp; site selection</span>
+          <h3 class="h3">Know the population exists before you write the protocol.</h3>
+          <p>Define the criteria you actually care about — including ones that only exist in notes. Get counts, characteristics and site distribution back as aggregates.</p>
+          <ul class="uc-list">
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Eligible patient counts per site</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Which hospitals can realistically enroll</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Criteria tested and revised in days, not quarters</span></li>
+          </ul>
+          <a class="link" href="#contact">See a worked feasibility example <span class="arrow">→</span></a>
+        </div>
+        <div class="uc-visual">
+          <svg viewBox="0 0 300 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eligible patients by site" style="width:100%;max-width:320px">
+            <text x="0" y="14" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" fill="#8A97A6" letter-spacing=".8">ELIGIBLE PATIENTS BY SITE</text>
+            <g font-family="Inter,sans-serif" font-size="11.5" fill="#5A6B7F">
+              <text x="0" y="48">Site A</text><rect x="56" y="38" width="150" height="13" rx="6.5" fill="#0F766E"/><text x="216" y="48" fill="#0A1628" font-weight="600">184</text>
+              <text x="0" y="80">Site B</text><rect x="56" y="70" width="112" height="13" rx="6.5" fill="#0D9488"/><text x="216" y="80" fill="#0A1628" font-weight="600">137</text>
+              <text x="0" y="112">Site C</text><rect x="56" y="102" width="74" height="13" rx="6.5" fill="#14B8A6"/><text x="216" y="112" fill="#0A1628" font-weight="600">91</text>
+              <text x="0" y="144">Site D</text><rect x="56" y="134" width="46" height="13" rx="6.5" fill="#5EEAD4"/><text x="216" y="144" fill="#0A1628" font-weight="600">58</text>
+              <text x="0" y="176">Site E</text><rect x="56" y="166" width="28" height="13" rx="6.5" fill="#CCFBF1"/><text x="216" y="176" fill="#0A1628" font-weight="600">34</text>
             </g>
+            <line x1="0" y1="192" x2="260" y2="192" stroke="#E6EAF0"/>
+            <text x="0" y="206" font-family="Inter,sans-serif" font-size="10.5" fill="#8A97A6">Aggregate counts only · illustrative</text>
+          </svg>
+        </div>
+      </div>
 
-            <g class="network-paths" data-paths>
-              <path class="path outbound path-hospital-a" d="M288 264 C220 230 186 164 136 116"/>
-              <path class="path inbound path-hospital-a" d="M151 140 C202 198 236 270 288 300"/>
-              <path class="path outbound path-hospital-b" d="M472 266 C548 222 584 166 636 122"/>
-              <path class="path inbound path-hospital-b" d="M617 148 C566 202 526 274 472 304"/>
-              <path class="path outbound path-hospital-c" d="M380 346 C364 420 326 470 276 510"/>
-              <path class="path inbound path-hospital-c" d="M302 510 C356 466 386 418 400 346"/>
+      <div class="uc-row">
+        <div class="uc-copy">
+          <span class="uc-tag" style="background:var(--coral-l);color:#C63E2E">02 · Unmet need &amp; indication expansion</span>
+          <h3 class="h3">See how your product is already being used.</h3>
+          <p>Treatment outside the approved label is a signal, not an anomaly. Celato surfaces those patterns systematically — the starting point for label extension and for evidence regulators expect you to have.</p>
+          <ul class="uc-list">
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Off-label and unmet-need patterns, surfaced systematically</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Pediatric and rare-disease populations others can't see</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Clinician-validated before it reaches you</span></li>
+          </ul>
+          <a class="link" href="#contact">Request an evidence-signal example <span class="arrow">→</span></a>
+        </div>
+        <div class="uc-visual">
+          <svg viewBox="0 0 300 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Approved versus observed use" style="width:100%;max-width:320px">
+            <text x="0" y="14" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" fill="#8A97A6" letter-spacing=".8">LABEL VS. OBSERVED USE</text>
+            <rect x="0" y="30" width="290" height="66" rx="10" fill="#fff" stroke="#E6EAF0"/>
+            <rect x="0" y="30" width="4" height="66" rx="2" fill="#0F766E"/>
+            <text x="20" y="54" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#0A1628">Approved indication</text>
+            <text x="20" y="74" font-family="Inter,sans-serif" font-size="11" fill="#8A97A6">On-label population</text>
+            <g transform="translate(20,82)"><rect width="200" height="8" rx="4" fill="#EEF6F5"/><rect width="200" height="8" rx="4" fill="#0F766E"/></g>
+
+            <rect x="0" y="110" width="290" height="82" rx="10" fill="#fff" stroke="#FFD9D3"/>
+            <rect x="0" y="110" width="4" height="82" rx="2" fill="#FF6B5A"/>
+            <text x="20" y="134" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#0A1628">Observed off-label pattern</text>
+            <text x="20" y="154" font-family="Inter,sans-serif" font-size="11" fill="#8A97A6">Consistent cohort · documented rationale</text>
+            <g transform="translate(20,162)"><rect width="200" height="8" rx="4" fill="#FFF0EE"/><rect width="74" height="8" rx="4" fill="#FF6B5A"/></g>
+            <text x="20" y="186" font-family="Inter,sans-serif" font-size="10.5" fill="#FF6B5A" font-weight="600">Candidate for indication expansion</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="uc-row">
+        <div class="uc-copy">
+          <span class="uc-tag" style="background:var(--teal-l);color:#0A5F57">03 · Outcomes &amp; safety</span>
+          <h3 class="h3">Longitudinal evidence, across sites, without a transfer.</h3>
+          <p>Effectiveness, discontinuation, adverse events and comparator groups — analyzed where the records live and returned as governed aggregates that hold up in a submission.</p>
+          <ul class="uc-list">
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Multi-site cohorts without multi-site exports</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Post-marketing commitments and safety follow-up</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Every query versioned and reproducible on demand</span></li>
+          </ul>
+          <a class="link" href="#contact">Discuss a study design <span class="arrow">→</span></a>
+        </div>
+        <div class="uc-visual">
+          <svg viewBox="0 0 300 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Longitudinal outcomes across sites" style="width:100%;max-width:320px">
+            <text x="0" y="14" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" fill="#8A97A6" letter-spacing=".8">LONGITUDINAL FOLLOW-UP</text>
+            <g stroke="#F0F3F7" stroke-width="1">
+              <line x1="0" y1="40" x2="290" y2="40"/><line x1="0" y1="80" x2="290" y2="80"/>
+              <line x1="0" y1="120" x2="290" y2="120"/><line x1="0" y1="160" x2="290" y2="160"/>
             </g>
-
-            <g class="hospital-node hospital-a" tabindex="0" role="button" aria-label="Hospital environment A keeps raw records local" data-node="hospital-a">
-              <rect x="70" y="62" width="150" height="122" rx="14"/>
-              <rect x="92" y="84" width="106" height="52" rx="8"/>
-              <path d="M105 102h28M105 118h54M105 150h80"/>
-              <circle class="raw-dot" cx="113" cy="150" r="4"/>
-              <text x="145" y="47" text-anchor="middle">Hospital data environment</text>
-              <text x="145" y="169" text-anchor="middle">raw records stay local</text>
+            <path d="M6 158 C60 150 90 120 140 104 C190 88 240 74 284 52" fill="none" stroke="#14B8A6" stroke-width="3" stroke-linecap="round"/>
+            <path d="M6 162 C60 158 90 146 140 138 C190 130 240 126 284 116" fill="none" stroke="#C9CFE4" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+            <circle cx="140" cy="104" r="4.5" fill="#14B8A6"/><circle cx="284" cy="52" r="4.5" fill="#14B8A6"/>
+            <line x1="0" y1="176" x2="290" y2="176" stroke="#E6EAF0"/>
+            <g font-family="Inter,sans-serif" font-size="10.5" fill="#8A97A6">
+              <text x="0" y="192">Baseline</text><text x="120" y="192">12 mo</text><text x="240" y="192">24 mo</text>
             </g>
-
-            <g class="hospital-node hospital-b" tabindex="0" role="button" aria-label="Hospital environment B approves local execution" data-node="hospital-b">
-              <rect x="540" y="62" width="150" height="122" rx="14"/>
-              <rect x="565" y="84" width="98" height="52" rx="8"/>
-              <path d="M580 102h30M580 118h56M580 150h78"/>
-              <circle class="raw-dot" cx="588" cy="150" r="4"/>
-              <text x="615" y="47" text-anchor="middle">Custodian boundary</text>
-              <text x="615" y="169" text-anchor="middle">approval checkpoint</text>
-            </g>
-
-            <g class="hospital-node hospital-c" tabindex="0" role="button" aria-label="Hospital environment C returns governed aggregate output" data-node="hospital-c">
-              <rect x="203" y="470" width="154" height="112" rx="14"/>
-              <rect x="228" y="492" width="104" height="44" rx="8"/>
-              <path d="M241 510h24M241 524h62M241 552h78"/>
-              <circle class="raw-dot" cx="249" cy="552" r="4"/>
-              <text x="280" y="456" text-anchor="middle">Local execution</text>
-              <text x="280" y="568" text-anchor="middle">approved output only</text>
-            </g>
-
-            <g class="result-packets" aria-hidden="true">
-              <rect class="packet packet-a" x="202" y="188" width="46" height="22" rx="5"/>
-              <rect class="packet packet-b" x="515" y="190" width="46" height="22" rx="5"/>
-              <rect class="packet packet-c" x="338" y="422" width="46" height="22" rx="5"/>
-            </g>
-
-            <g class="audit-output network-hotspot" tabindex="0" role="button" aria-label="Auditable output returns governed results only" data-node="audit-output">
-              <rect x="500" y="430" width="166" height="104" rx="12"/>
-              <path d="M526 461h94M526 486h64M526 511h108"/>
-              <circle cx="641" cy="461" r="5"/>
-              <circle cx="612" cy="486" r="5"/>
-              <circle cx="651" cy="511" r="5"/>
-              <text x="583" y="558" text-anchor="middle">auditable output</text>
+            <g font-family="Inter,sans-serif" font-size="10.5">
+              <circle cx="6" cy="206" r="4" fill="#14B8A6"/><text x="16" y="210" fill="#5A6B7F">Treated</text>
+              <circle cx="86" cy="206" r="4" fill="#C9CFE4"/><text x="96" y="210" fill="#5A6B7F">Comparator · illustrative</text>
             </g>
           </svg>
-          <p class="node-caption" data-node-caption>Computation moves into approved environments. Patient-level records remain contained.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section-head rv">
+      <p class="eyebrow">How it works</p>
+      <h2 class="h2">Governance sits in the path, not around the edge.</h2>
+      <p class="lede">Four steps. The hospital approves before anything runs, and only approved aggregates come back.</p>
+    </div>
+
+    <div class="steps rv">
+      <div class="step">
+        <div class="step-n">01</div>
+        <h4>Define the question</h4>
+        <p>Population, endpoint and follow-up window become an explicit, versioned query plan.</p>
+      </div>
+      <div class="step">
+        <div class="step-n">02</div>
+        <h4>Custodian approves</h4>
+        <p>Each hospital reviews the plan against its own policy and approves, scopes or declines it.</p>
+      </div>
+      <div class="step">
+        <div class="step-n">03</div>
+        <h4>Execute locally</h4>
+        <p>Computation runs inside the hospital. Structured records and clinical notes are standardized in place.</p>
+      </div>
+      <div class="step">
+        <div class="step-n">04</div>
+        <h4>Governed results return</h4>
+        <p>Approved aggregates only, with a complete audit trail from question to output.</p>
+      </div>
+    </div>
+
+    <div class="bridge rv">
+      <div class="bridge-head">
+        <h3>A governed bridge between research intent and distributed clinical data.</h3>
+        <span>Live view</span>
+      </div>
+
+      <div class="bridge-stage">
+        <svg viewBox="0 0 1000 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bgT bgD" style="width:100%;height:auto">
+          <title id="bgT">How a research question becomes governed evidence</title>
+          <desc id="bgD">A research question moves from the researcher into Celato's governance and orchestration layer, is approved by each custodian, executes inside the hospital data environment, and returns only approved aggregate output. Patient-level records never leave the hospital boundary.</desc>
+
+          <defs>
+            <marker id="bar" markerWidth="7" markerHeight="7" refX="5.4" refY="3" orient="auto">
+              <path d="M0 0 L6 3 L0 6 z" fill="#C3CCD8"/>
+            </marker>
+          </defs>
+
+          <path id="rail" d="M295 150 H705" fill="none" stroke="none"/>
+
+          <line x1="297" y1="150" x2="356" y2="150" stroke="#C3CCD8" stroke-width="1.6" marker-end="url(#bar)"/>
+          <line x1="642" y1="150" x2="701" y2="150" stroke="#C3CCD8" stroke-width="1.6" marker-end="url(#bar)"/>
+
+          <rect x="15" y="52" width="280" height="196" rx="14" fill="#FFFFFF" stroke="#E6EAF0"/>
+          <text x="39" y="82" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="#8A97A6" letter-spacing="1.1">01 · RESEARCH INTENT</text>
+          <text x="39" y="108" font-family="Inter,sans-serif" font-size="15" font-weight="600" fill="#0A1628">Life-science research team</text>
+          <circle cx="39" cy="144" r="3" fill="#14B8A6"/><text x="52" y="148" font-family="Inter,sans-serif" font-size="12.5" fill="#5A6B7F">Question and hypothesis</text>
+          <circle cx="39" cy="174" r="3" fill="#14B8A6"/><text x="52" y="178" font-family="Inter,sans-serif" font-size="12.5" fill="#5A6B7F">Cohort logic</text>
+          <circle cx="39" cy="204" r="3" fill="#14B8A6"/><text x="52" y="208" font-family="Inter,sans-serif" font-size="12.5" fill="#5A6B7F">Endpoint definition</text>
+
+          <rect x="360" y="52" width="280" height="196" rx="14" fill="#F6FBFA" stroke="#CFE4E1"/>
+          <text x="384" y="82" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="#0F766E" letter-spacing="1.1">02 · GOVERNANCE LAYER</text>
+          <text x="384" y="108" font-family="Inter,sans-serif" font-size="15" font-weight="600" fill="#0A1628">Celato orchestration</text>
+          <circle cx="384" cy="144" r="3" fill="#14B8A6"/><text x="397" y="148" font-family="Inter,sans-serif" font-size="12.5" fill="#5A6B7F">Policy checks</text>
+          <circle cx="384" cy="174" r="3" fill="#14B8A6"/><text x="397" y="178" font-family="Inter,sans-serif" font-size="12.5" fill="#5A6B7F">Query planning</text>
+          <circle cx="384" cy="204" r="3" fill="#14B8A6"/><text x="397" y="208" font-family="Inter,sans-serif" font-size="12.5" fill="#5A6B7F">Audit trail</text>
+
+          <rect x="694" y="38" width="292" height="224" rx="18" fill="none" stroke="#CBD5DF" stroke-dasharray="6 5"/>
+          <text x="705" y="30" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#8A97A6" letter-spacing="1.1">CUSTODIAN BOUNDARY</text>
+
+          <rect x="705" y="52" width="270" height="196" rx="14" fill="#FFFFFF" stroke="#E6EAF0"/>
+          <text x="729" y="82" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="#8A97A6" letter-spacing="1.1">03 · CUSTODIAN DATA</text>
+          <text x="729" y="108" font-family="Inter,sans-serif" font-size="15" font-weight="600" fill="#0A1628">Hospital environments</text>
+          <circle cx="729" cy="144" r="3" fill="#14B8A6"/><text x="742" y="148" font-family="Inter,sans-serif" font-size="12.5" fill="#5A6B7F">Structured tables</text>
+          <circle cx="729" cy="174" r="3" fill="#14B8A6"/><text x="742" y="178" font-family="Inter,sans-serif" font-size="12.5" fill="#5A6B7F">Notes and reports</text>
+          <circle cx="729" cy="204" r="3" fill="#14B8A6"/><text x="742" y="208" font-family="Inter,sans-serif" font-size="12.5" fill="#5A6B7F">Local execution</text>
+
+          <g>
+            <line x1="672" y1="136" x2="672" y2="164" stroke="#CFE4E1" stroke-width="1.6" stroke-dasharray="3 3"/>
+            <line x1="672" y1="136" x2="672" y2="164" stroke="#14B8A6" stroke-width="2" opacity="0">
+              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.18;.28" dur="6.4s" repeatCount="indefinite" begin="1.9s"/>
+            </line>
+          </g>
+
+          <g>
+            <circle r="6.5" fill="#FFB020" opacity="0">
+              <animate attributeName="opacity" values="0;1;1;1;0" keyTimes="0;.04;.5;.62;.66" dur="6.4s" repeatCount="indefinite"/>
+              <animateMotion dur="6.4s" repeatCount="indefinite"
+                keyPoints="0;0.159;0.159;0.841;0.841;1;1" keyTimes="0;0.10;0.20;0.40;0.52;0.62;1" calcMode="linear">
+                <mpath href="#rail" xlink:href="#rail"/>
+              </animateMotion>
+            </circle>
+          </g>
+
+          <g>
+            <circle r="6" fill="#14B8A6" opacity="0">
+              <animate attributeName="opacity" values="0;0;1;1;1;0" keyTimes="0;.50;.54;.80;.96;1" dur="6.4s" repeatCount="indefinite"/>
+              <animateMotion dur="6.4s" repeatCount="indefinite"
+                keyPoints="0;0;0.159;0.159;0.841;0.841;1;1" keyTimes="0;0.50;0.58;0.66;0.82;0.90;0.97;1" calcMode="linear">
+                <mpath href="#rail" xlink:href="#rail"/>
+              </animateMotion>
+            </circle>
+          </g>
+
+          <circle cx="840" cy="150" r="60" fill="none" stroke="#14B8A6" stroke-width="1.4" opacity="0">
+            <animate attributeName="r" values="24;74" dur="6.4s" repeatCount="indefinite" begin="2.4s"/>
+            <animate attributeName="opacity" values="0;.5;0" keyTimes="0;.05;.22" dur="6.4s" repeatCount="indefinite" begin="2.4s"/>
+          </circle>
+
+          <text x="326" y="138" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#8A97A6" text-anchor="middle">query</text>
+          <text x="672" y="138" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#8A97A6" text-anchor="middle">execute</text>
+
+          <text x="840" y="276" font-family="Inter,sans-serif" font-size="11" fill="#8A97A6" text-anchor="middle">Patient-level records never cross this line</text>
+        </svg>
+      </div>
+
+      <p class="bridge-cap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Computation is routed to the approved environment, so sensitive records remain inside the hospital boundary. Only the approved aggregate output travels back.
+      </p>
+
+      <div class="bridge-tags">
+        <span class="btag"><i></i>Privacy-first execution</span>
+        <span class="btag"><i></i>Custodian approval</span>
+        <span class="btag"><i></i>Standardization</span>
+        <span class="btag"><i></i>Auditability</span>
+        <span class="btag"><i></i>Composability</span>
+      </div>
+    </div>
+
+    <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap" class="rv">
+      <a class="btn btn-primary" href="#contact">Walk through a real query <span class="arrow">→</span></a>
+      <a class="btn btn-ghost" href="#governance">Read the governance model</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOSPITALS ============ -->
+<section class="section dark-band" id="hospitals">
+  <div class="wrap">
+    <div class="section-head rv" style="margin-bottom:44px">
+      <p class="eyebrow">For hospitals and data custodians</p>
+      <h2 class="h2" style="color:#fff">Support more research. Give up no control.</h2>
+      <p class="lede">Your data stays inside your boundary. You approve every query and every release. What changes is what your institution can do with the records it already holds.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="d-card rv">
+        <h3>Answer your own questions faster</h3>
+        <p>Investigators size a cohort or test a hypothesis in days instead of through manual chart review.</p>
+      </div>
+      <div class="d-card rv">
+        <h3>Become a paid research site</h3>
+        <p>Sponsor-funded studies come to you because the evidence shows your patients qualify — as a research partner, not an unremunerated data source.</p>
+      </div>
+      <div class="d-card rv">
+        <h3>Join multi-site studies safely</h3>
+        <p>Participate in multi-center research through the federated network without transferring a single patient record.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:36px" class="rv">
+      <a class="btn btn-dark" href="#contact">Discuss a custodian workflow <span class="arrow">→</span></a>
+      <a class="btn btn-outline-light" href="#governance" style="margin-left:8px">What you approve</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GOVERNANCE ============ -->
+<section class="section" id="governance">
+  <div class="wrap">
+    <div class="gov">
+      <div class="rv">
+        <p class="eyebrow">Governance &amp; security</p>
+        <h2 class="h2">Built so the answer is defensible.</h2>
+        <p class="lede" style="margin-top:18px">Every constraint here exists because a hospital privacy office asked for it. That is what makes the next hospital say yes.</p>
+        <div style="margin-top:26px">
+          <a class="btn btn-primary" href="#contact">Request a demo <span class="arrow">→</span></a>
+        </div>
+      </div>
+      <ul class="gov-list rv">
+        <li>
+          <svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <div><strong>No patient-level data transfer</strong><span>Records never leave the custodian environment. Only approved aggregate outputs are returned.</span></div>
+        </li>
+        <li>
+          <svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <div><strong>Approval before execution</strong><span>Each institution reviews and approves every query plan against its own policy before anything runs.</span></div>
+        </li>
+        <li>
+          <svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <div><strong>Reproducible by design</strong><span>Query logic is versioned. Any result can be regenerated and traced back to the question that produced it.</span></div>
+        </li>
+        <li>
+          <svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <div><strong>Complete audit trail</strong><span>Question, criteria versions, policy checks, execution and release are all recorded.</span></div>
+        </li>
+        <li>
+          <svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <div><strong>Data residency respected</strong><span>Execution stays within the jurisdiction and infrastructure the custodian already operates.</span></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA / FORM ============ -->
+<section class="section cta" id="contact">
+  <div class="wrap">
+    <div class="cta-grid">
+      <div class="rv">
+        <p class="eyebrow">Get started</p>
+        <h2 class="h2">Bring one question.</h2>
+        <p class="lede" style="margin-top:18px">You don't need a data strategy or a signed agreement to start a conversation. Tell us one question you'd ask if access weren't the obstacle, and we'll show you exactly how it would run.</p>
+
+        <div class="promise" style="margin-top:28px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          <p><strong>What you'll get back within one business day:</strong> a technical overview, a worked example in your therapeutic area, and a straight answer on whether your question is a fit.</p>
         </div>
       </div>
 
-      <div class="trust-rail reveal" aria-label="Celato trust principles">
-        <div>
-          <span aria-hidden="true"></span>
-          Raw patient-level data remains within the custodian environment.
+      <form class="form-card rv" id="contactForm" novalidate>
+        <div class="seg" role="radiogroup" aria-label="I'm reaching out as">
+          <input type="radio" name="role" id="r1" value="Pharma" checked><label for="r1">Pharma</label>
+          <input type="radio" name="role" id="r2" value="Hospital"><label for="r2">Hospital</label>
+          <input type="radio" name="role" id="r3" value="Investor"><label for="r3">Investor</label>
         </div>
-        <div>
-          <span aria-hidden="true"></span>
-          Every workflow includes governance checkpoints.
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
         </div>
-        <div>
-          <span aria-hidden="true"></span>
-          Query logic and outputs remain reproducible and traceable.
+        <div class="field">
+          <label for="email">Work email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
         </div>
-      </div>
-    </section>
-
-    <section class="bridge section-panel" id="bridge" aria-labelledby="bridge-title">
-      <div class="section-heading reveal">
-        <h2 id="bridge-title">A governed bridge between research intent and distributed clinical data.</h2>
-        <p>
-          Celato turns research questions into auditable query plans, routes them through custodian-controlled policy checks, and runs computation where the data already lives.
-        </p>
-      </div>
-
-      <div class="bridge-layout bridge-layout-full">
-        <div class="bridge-visual reveal bridge-visual-expanded" data-bridge>
-          <div class="bridge-flow-map" aria-hidden="true">
-            <div class="flow-source">
-              <span class="map-icon map-icon-query"></span>
-              <strong>Research intent</strong>
-            </div>
-            <div class="flow-rail">
-              <span class="flow-packet packet-one"></span>
-              <span class="flow-packet packet-two"></span>
-              <span class="flow-packet packet-three"></span>
-            </div>
-            <div class="flow-core">
-              <span class="map-icon map-icon-shield"></span>
-              <strong>Governance layer</strong>
-            </div>
-            <div class="flow-rail">
-              <span class="flow-packet packet-two"></span>
-              <span class="flow-packet packet-three"></span>
-            </div>
-            <div class="flow-source">
-              <span class="map-icon map-icon-data"></span>
-              <strong>Custodian data</strong>
-            </div>
-          </div>
-
-          <div class="bridge-layer" data-bridge-target="intent">
-            <span class="layer-icon layer-icon-question" aria-hidden="true"></span>
-            <strong>Research intent</strong>
-            <p>Question, cohort logic, endpoint definition</p>
-          </div>
-          <div class="bridge-layer bridge-core" data-bridge-target="governance">
-            <span class="layer-icon layer-icon-policy" aria-hidden="true"></span>
-            <strong>Celato orchestration and governance</strong>
-            <p>Policy checks, query planning, audit trail</p>
-          </div>
-          <div class="bridge-layer" data-bridge-target="data">
-            <span class="layer-icon layer-icon-hospital" aria-hidden="true"></span>
-            <strong>Distributed hospital data environments</strong>
-            <p>Structured tables, notes, reports, local execution</p>
-          </div>
-
-          <div class="annotation-grid" role="tablist" aria-label="Bridge annotations">
-            <button class="annotation is-active" type="button" role="tab" aria-selected="true" data-annotation="privacy"><span class="mini-icon icon-lock" aria-hidden="true"></span>Privacy-first execution</button>
-            <button class="annotation" type="button" role="tab" aria-selected="false" data-annotation="audit"><span class="mini-icon icon-audit" aria-hidden="true"></span>Auditability</button>
-            <button class="annotation" type="button" role="tab" aria-selected="false" data-annotation="standard"><span class="mini-icon icon-standard" aria-hidden="true"></span>Standardization</button>
-            <button class="annotation" type="button" role="tab" aria-selected="false" data-annotation="compose"><span class="mini-icon icon-compose" aria-hidden="true"></span>Composability</button>
-            <button class="annotation" type="button" role="tab" aria-selected="false" data-annotation="approval"><span class="mini-icon icon-approval" aria-hidden="true"></span>Custodian approval</button>
-          </div>
-
-          <div class="annotation-detail" aria-live="polite" data-annotation-detail>
-            Computation is routed to the approved environment so sensitive records remain inside the hospital boundary.
-          </div>
+        <div class="field">
+          <label for="org">Organization</label>
+          <input id="org" name="org" type="text" autocomplete="organization">
         </div>
-      </div>
-    </section>
-
-    <section class="problem section-panel" id="problem" aria-labelledby="problem-title">
-      <div class="problem-grid">
-        <div class="problem-sticky reveal">
-          <h2 id="problem-title">Real-world evidence is distributed. The work around it is still too manual.</h2>
-          <p>
-            Clinical data spans hospitals, payers, registries, and research networks. Moving and harmonizing patient-level records is slow, expensive, and risk-sensitive.
-          </p>
+        <div class="field">
+          <label for="msg">The question you'd ask</label>
+          <textarea id="msg" name="msg" placeholder="e.g. How many pediatric patients with a specific mutation and ≥12 months follow-up exist across your network?"></textarea>
         </div>
+        <button class="btn btn-primary" type="submit">Request a demo <span class="arrow">→</span></button>
+        <p class="fineprint">Please don't include patient-level information in this form. We'll only use your details to respond to this enquiry.</p>
+        <p class="fineprint" id="formStatus" role="status" aria-live="polite" style="display:none;color:#0A5F57;font-weight:600"></p>
+      </form>
+    </div>
+  </div>
+</section>
 
-        <div class="problem-scenes" data-problem-scenes>
-          <article class="problem-scene reveal is-active" data-problem-scene="fragmentation">
-            <span>Scene 01</span>
-            <h3>Fragmentation</h3>
-            <p>Different schemas, controls, permissions, and extraction patterns make each new request feel like a custom integration.</p>
-          </article>
-          <article class="problem-scene reveal" data-problem-scene="governance">
-            <span>Scene 02</span>
-            <h3>Governance burden</h3>
-            <p>Requests travel through repeated contracts, approvals, exports, and manual reviews before analysis can begin.</p>
-          </article>
-          <article class="problem-scene reveal" data-problem-scene="iteration">
-            <span>Scene 03</span>
-            <h3>Slow iteration</h3>
-            <p>When a cohort definition changes, a brittle pipeline often has to be rebuilt instead of updated as reproducible logic.</p>
-          </article>
-        </div>
-      </div>
+</main>
 
-      <figure class="problem-figure reveal" data-problem-visual aria-label="AI-generated figure showing fragmented healthcare data workflows converging into governed federated execution">
-        <img src="assets/problem-federated-figure.png" alt="Abstract healthcare data sources converging through governance checkpoints into federated outputs" width="1792" height="1024" loading="lazy" />
-        <div class="figure-label label-sources">Distributed clinical sources</div>
-        <div class="figure-label label-fragments">Schema fragments</div>
-        <div class="figure-label label-governance">Governance checkpoint</div>
-        <div class="figure-label label-local">Local execution boundary</div>
-        <div class="figure-label label-outputs">Approved outputs</div>
-      </figure>
-    </section>
+<footer>
+  <div class="wrap foot">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <svg width="120" height="26" viewBox="0 0 246 54" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Celato">
+        <path d="M4 27 H16" stroke="#FFB020" stroke-width="6" stroke-linecap="round"/>
+        <rect x="24" y="8" width="7" height="38" rx="3.5" fill="#0A1628"/>
+        <g stroke-linecap="round" stroke-width="6">
+          <path d="M41 14 H62" stroke="#5EEAD4"/>
+          <path d="M41 27 H72" stroke="#0F766E"/>
+          <path d="M41 40 H56" stroke="#0D9488"/>
+        </g>
+        <text x="90" y="36" font-family="Inter,sans-serif" font-size="27" font-weight="650" letter-spacing="-.7" fill="#0A1628">celato</text>
+      </svg>
+      <span class="small">Federated analytics platform</span>
+    </div>
+    <div class="foot-links">
+      <a href="#sponsors">For sponsors</a>
+      <a href="#hospitals">For hospitals</a>
+      <a href="#governance">Governance</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <span class="small">© <span id="yr"></span> Celato</span>
+  </div>
+</footer>
 
-    <section class="hospitals section-panel" id="hospitals" aria-labelledby="hospitals-title">
-      <div class="hospital-intro reveal">
-        <h2 id="hospitals-title">A research-ready workspace that keeps control where it belongs.</h2>
-        <p>
-          Celato is a solution for the custodian as much as it is for the researcher: keep sensitive data local, standardize structured and unstructured sources, and support more research without rebuilding pipelines.
-        </p>
-      </div>
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
 
-      <div class="workspace-comparison reveal" data-hospital-workspace>
-        <div class="workspace-copy">
-          <div class="stepper" role="tablist" aria-label="Hospital workspace states">
-            <button type="button" role="tab" aria-selected="true" class="is-active" data-hospital-step="structured"><span class="step-icon structured-icon" aria-hidden="true"></span>Standardize structured data</button>
-            <button type="button" role="tab" aria-selected="false" data-hospital-step="unstructured"><span class="step-icon unstructured-icon" aria-hidden="true"></span>Unlock unstructured data</button>
-            <button type="button" role="tab" aria-selected="false" data-hospital-step="questions"><span class="step-icon question-icon" aria-hidden="true"></span>Automate reusable research questions</button>
-          </div>
-          <p data-hospital-description>
-            Harmonize tables, codes, and definitions into a consistent analytics layer without copying raw records out of the custodian environment.
-          </p>
-        </div>
+  const hdr = document.querySelector('header');
+  const splash = document.getElementById('splash');
+  const onScroll = () => {
+    const y = window.scrollY;
+    const overSplash = splash && y < (splash.offsetHeight - 90);
+    hdr.classList.toggle('on-dark', overSplash);
+    hdr.classList.toggle('stuck', y > 8 && !overSplash);
+  };
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
 
-        <div class="workspace-stage" aria-live="polite">
-          <div class="before-after-labels">
-            <span>Before Celato</span>
-            <span>After Celato</span>
-          </div>
-          <div class="data-workspace" data-workspace-state="structured">
-            <canvas data-hospital-canvas aria-label="Before and after diagram for Celato hospital workspace"></canvas>
-          </div>
-        </div>
-      </div>
-    </section>
+  // mobile menu
+  const mb = document.getElementById('menubtn'), nl = document.getElementById('navlinks');
+  mb.addEventListener('click', () => {
+    const open = nl.classList.toggle('open');
+    mb.setAttribute('aria-expanded', open);
+  });
+  nl.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nl.classList.remove('open'); mb.setAttribute('aria-expanded','false');
+  }));
 
-    <section class="product section-panel" id="product" aria-labelledby="product-title">
-      <div class="section-heading reveal">
-        <h2 id="product-title">A credible working surface for governed research questions.</h2>
-        <p>
-          This representation shows how a research question becomes cohort logic, custodian approvals, local execution, governed results, and an audit trail.
-        </p>
-      </div>
+  // pause diagrams for visitors who prefer reduced motion
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('svg').forEach(sv => sv.pauseAnimations && sv.pauseAnimations());
+  }
 
-      <div class="product-shell reveal" data-product>
-        <div class="product-toolbar">
-          <div>
-            <span>Question workspace</span>
-            <strong>Feasibility query across participating custodians</strong>
-          </div>
-          <div class="product-tabs" role="tablist" aria-label="Product workflow steps">
-            <button type="button" role="tab" aria-selected="true" class="is-active" data-product-step="criteria"><span class="tab-icon criteria-icon" aria-hidden="true"></span><span>Criteria</span></button>
-            <button type="button" role="tab" aria-selected="false" data-product-step="approval"><span class="tab-icon approval-icon" aria-hidden="true"></span><span>Approval</span></button>
-            <button type="button" role="tab" aria-selected="false" data-product-step="execution"><span class="tab-icon execution-icon" aria-hidden="true"></span><span>Execution</span></button>
-          </div>
-        </div>
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+  document.querySelectorAll('.rv').forEach((el,i) => {
+    el.style.transitionDelay = (i % 3) * 60 + 'ms';
+    io.observe(el);
+  });
 
-        <div class="product-grid">
-          <div class="mock-panel main-panel">
-            <p class="panel-label">Research question</p>
-            <h3>Identify an eligible cohort for a multi-site real-world evidence analysis.</h3>
-            <div class="product-state-visual" data-product-visual="criteria">
-              <canvas data-product-canvas aria-label="Product workflow diagram showing query, policy, sites, and governed output"></canvas>
-            </div>
-            <div class="criteria-stack">
-              <button type="button" class="criterion is-active">Adults with confirmed diagnosis group</button>
-              <button type="button" class="criterion">Observation window &ge; 12 months</button>
-              <button type="button" class="criterion">Endpoint captured in structured or extracted fields</button>
-            </div>
-            <div class="estimate-row">
-              <span>Eligible population estimate</span>
-              <strong data-estimate>Coverage validating</strong>
-            </div>
-          </div>
-
-          <div class="mock-panel">
-            <p class="panel-label">Participating custodians</p>
-            <div class="custodian-row"><span></span> Site A <strong data-status-a>Policy review</strong></div>
-            <div class="custodian-row"><span></span> Site B <strong data-status-b>Approved</strong></div>
-            <div class="custodian-row"><span></span> Site C <strong data-status-c>Pending scope</strong></div>
-          </div>
-
-          <div class="mock-panel">
-            <p class="panel-label">Query plan</p>
-            <ol class="query-list">
-              <li>Validate coverage metadata</li>
-              <li>Compile cohort criteria</li>
-              <li>Run approved local execution</li>
-              <li>Return governed aggregate output</li>
-            </ol>
-          </div>
-
-          <div class="mock-panel">
-            <p class="panel-label">Audit trail</p>
-            <div class="audit-feed" data-audit-feed>
-              <span>Question drafted</span>
-              <span>Criteria versioned</span>
-              <span>Policy check recorded</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="architecture section-panel" id="architecture" aria-labelledby="architecture-title">
-      <div class="section-heading reveal">
-        <h2 id="architecture-title">Federated infrastructure with governance in the path, not around the edge.</h2>
-        <p>
-          Celato’s architecture connects research intent, query planning, policy enforcement, local execution, and standardized outputs into one traceable workflow.
-        </p>
-      </div>
-
-      <div class="architecture-layout reveal" data-architecture>
-        <div class="architecture-diagram">
-          <button type="button" class="arch-layer is-active" data-arch-layer="intent">
-            <span>01</span>
-            <strong>Research question and intent</strong>
-          </button>
-          <button type="button" class="arch-layer" data-arch-layer="planning">
-            <span>02</span>
-            <strong>Federated query planning</strong>
-          </button>
-          <button type="button" class="arch-layer" data-arch-layer="policy">
-            <span>03</span>
-            <strong>Governance and policy enforcement</strong>
-          </button>
-          <button type="button" class="arch-layer" data-arch-layer="execution">
-            <span>04</span>
-            <strong>Local execution and standardized outputs</strong>
-          </button>
-        </div>
-
-        <div class="architecture-detail">
-          <p class="panel-label">Architecture detail</p>
-          <h3 data-arch-title>Research question and intent</h3>
-          <p data-arch-copy>Define the question, population, endpoint, and analysis intent before any execution begins.</p>
-          <button class="button button-light" type="button" data-trace-query>
-            Trace a query
-            <span aria-hidden="true">→</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <section class="audience section-panel" id="audiences" aria-labelledby="audience-title">
-      <div class="section-heading reveal">
-        <h2 id="audience-title">One bridge, two trust-sensitive workflows.</h2>
-      </div>
-
-      <div class="audience-split reveal" data-audience>
-        <article class="audience-panel audience-research">
-          <span>Life sciences and research teams</span>
-          <h3>Iterate faster across multi-site evidence.</h3>
-          <p>Define cohorts, run governed analysis, and reproduce query logic across participating custodians.</p>
-          <a class="text-link" href="#contact" data-audience-contact="Life sciences">Discuss a research workflow</a>
-        </article>
-        <div class="audience-bridge" aria-hidden="true">
-          <span></span>
-          <span></span>
-        </div>
-        <article class="audience-panel audience-custodian">
-          <span>Hospitals and data custodians</span>
-          <h3>Keep control while supporting more research.</h3>
-          <p>Standardize structured and unstructured sources in place, route approvals, and return governed outputs.</p>
-          <a class="text-link" href="#contact" data-audience-contact="Data custodian">Discuss a custodian workflow</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="contact section-panel" id="contact" aria-labelledby="contact-title">
-      <div class="contact-layout">
-        <div class="contact-copy reveal">
-          <h2 id="contact-title">Bring a real use case. We’ll show how the workflow stays governed.</h2>
-          <p>
-            Tell us whether you are exploring Celato as a research team or as a data custodian. The form keeps the conversation focused on your operating model.
-          </p>
-          <div class="location-strip" aria-label="Celato locations">
-            <span>Tel Aviv</span>
-            <span>Tokyo</span>
-            <span>California</span>
-          </div>
-        </div>
-
-        <form id="demoForm" class="contact-form reveal" action="https://formspree.io/f/xpqlvnzg" method="POST" novalidate>
-          <fieldset class="audience-selector">
-            <legend>I’m reaching out as</legend>
-            <label>
-              <input type="radio" name="audience" value="Life sciences" checked data-audience-radio />
-              <span>Life sciences</span>
-            </label>
-            <label>
-              <input type="radio" name="audience" value="Data custodian" data-audience-radio />
-              <span>Data custodian</span>
-            </label>
-          </fieldset>
-
-          <p class="form-helper" data-form-helper>Share the evidence workflow, cohort challenge, or multi-site analysis you want to explore.</p>
-
-          <div class="field">
-            <label for="name">Name</label>
-            <input id="name" name="name" autocomplete="name" required placeholder="Jane Doe" />
-            <span class="field-error" data-error-for="name"></span>
-          </div>
-
-          <div class="field">
-            <label for="email">Work email</label>
-            <input id="email" name="email" type="email" autocomplete="email" required placeholder="jane@company.com" />
-            <span class="field-error" data-error-for="email"></span>
-          </div>
-
-          <div class="field">
-            <label for="msg">Use-case message</label>
-            <textarea id="msg" name="msg" rows="5" data-message placeholder="We want to evaluate governed cohort iteration across multiple hospital data environments."></textarea>
-            <span class="field-error" data-error-for="msg"></span>
-          </div>
-
-          <button class="button button-primary" type="submit" data-submit-button>
-            Request a demo
-            <span aria-hidden="true">→</span>
-          </button>
-
-          <p class="privacy-note">Please do not include patient-level information in this form.</p>
-          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-
-      <footer class="site-footer">
-        <p>© <span id="year"></span> Celato.ai. All rights reserved.</p>
-      </footer>
-    </section>
-  </main>
-
-  <script src="main.js" defer></script>
+  // form — front-end only, wire this to your endpoint
+  document.getElementById('contactForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    const s = document.getElementById('formStatus');
+    const email = document.getElementById('email');
+    if (!email.value || !email.checkValidity()) { email.focus(); return; }
+    s.style.display = 'block';
+    s.textContent = 'Thanks — we’ll be in touch within one business day.';
+    this.querySelector('button[type=submit]').disabled = true;
+  });
+</script>
 </body>
 </html>
