@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Celato — Run your study where the data lives</title>
-<meta name="description" content="Celato executes feasibility, cohort discovery and real-world evidence analyses inside hospital environments, including clinical notes. Patient-level records never move.">
+<title>Celato - Agentic inference over a federated analytics network</title>
+<meta name="description" content="Celato is the inference layer for real-world evidence. Pharma asks the question, computation runs inside connected hospitals, and exact aggregate answers return without moving patient records.">
 <meta name="theme-color" content="#0F766E">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Crect width='56' height='56' rx='13' fill='%230A1628'/%3E%3Cpath d='M9 28H15' stroke='%23FFC24D' stroke-width='5' stroke-linecap='round'/%3E%3Crect x='20' y='14' width='6' height='28' rx='3' fill='%23fff'/%3E%3Cg stroke-linecap='round' stroke-width='5'%3E%3Cpath d='M33 20H42' stroke='%2399F6E4'/%3E%3Cpath d='M33 28H47' stroke='%232DD4BF'/%3E%3Cpath d='M33 36H39' stroke='%2314B8A6'/%3E%3C/g%3E%3C/svg%3E">
-<meta property="og:title" content="Celato — Run your study where the data lives">
-<meta property="og:description" content="Federated analytics platform. Governed answers from hospital data, without a data transfer.">
+<meta property="og:title" content="Celato - Agentic inference over a federated analytics network">
+<meta property="og:description" content="The question travels. The data doesn't. Exact real-world evidence from hospital data, without a patient-record transfer.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,21 +84,27 @@ h1,h2,h3,h4{margin:0;letter-spacing:-.022em;line-height:1.15;font-weight:650}
 .link:hover{color:var(--indigo-d)}
 
 /* ---------- nav ---------- */
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);
+header{position:sticky;top:0;z-index:50;background:rgba(10,22,40,.94);
   backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);
-  border-bottom:1px solid transparent;transition:border-color .2s ease, box-shadow .2s ease}
-header.stuck{border-color:var(--line);box-shadow:0 1px 3px rgba(10,22,40,.04)}
+  border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 1px 8px rgba(3,10,20,.16);
+  transition:border-color .2s ease, box-shadow .2s ease, background .2s ease}
+header.stuck{border-color:rgba(255,255,255,.14);box-shadow:0 8px 24px rgba(3,10,20,.22)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:32px}
 .nav-links{display:flex;align-items:center;gap:30px}
-.nav-links a{font-size:14.5px;font-weight:500;color:var(--ink-2);transition:color .15s}
-.nav-links a:hover{color:var(--indigo)}
+.nav-links a{font-size:14.5px;font-weight:500;color:rgba(255,255,255,.78);transition:color .15s}
+.nav-links a:hover{color:#fff}
 .nav-cta{display:flex;align-items:center;gap:14px}
 .menu-btn{display:none;background:none;border:0;padding:8px;cursor:pointer}
+header .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.26);box-shadow:none}
+header .btn-ghost:hover{border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.08)}
+header .btn-primary{background:#fff;color:var(--ink);box-shadow:none}
+header .btn-primary:hover{background:#EEF6F5}
+header .menu-btn svg{stroke:#fff}
 @media(max-width:920px){
   .nav-links{display:none}
-  .nav-links.open{display:flex;position:absolute;top:70px;left:0;right:0;background:#fff;
-    flex-direction:column;align-items:flex-start;gap:0;padding:8px 28px 20px;border-bottom:1px solid var(--line)}
-  .nav-links.open a{padding:12px 0;width:100%;border-bottom:1px solid var(--line-2)}
+  .nav-links.open{display:flex;position:absolute;top:70px;left:0;right:0;background:var(--ink);
+    flex-direction:column;align-items:flex-start;gap:0;padding:8px 28px 20px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .nav-links.open a{padding:12px 0;width:100%;border-bottom:1px solid rgba(255,255,255,.1)}
   .menu-btn{display:block}
   .nav-cta .btn-ghost{display:none}
 }
@@ -130,29 +136,36 @@ header.stuck{border-color:var(--line);box-shadow:0 1px 3px rgba(10,22,40,.04)}
   backdrop-filter:blur(6px);
   padding:7px 14px;border-radius:100px;margin-bottom:30px}
 .splash h1{font-size:clamp(34px,5.8vw,70px);line-height:1.04;letter-spacing:-.035em;font-weight:700;
-  max-width:17ch;margin:0 auto;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+  max-width:17ch;margin:0 auto;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.35);
+  animation:softRise .7s cubic-bezier(.16,1,.3,1) both}
 .splash h1 em{font-style:normal;color:#5EEAD4}
 .splash p.lede{color:rgba(255,255,255,.80);margin:26px auto 0;max-width:58ch;
-  text-shadow:0 1px 20px rgba(0,0,0,.4)}
-.splash-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+  text-shadow:0 1px 20px rgba(0,0,0,.4);
+  animation:softRise .72s cubic-bezier(.16,1,.3,1) .08s both}
+.splash-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px;
+  animation:softRise .72s cubic-bezier(.16,1,.3,1) .16s both}
 .splash-facts{display:flex;gap:12px 40px;justify-content:center;flex-wrap:wrap;margin-top:48px;
   padding-top:26px;border-top:1px solid rgba(255,255,255,.14);max-width:840px;margin-left:auto;margin-right:auto}
-.splash-facts span{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:500;color:rgba(255,255,255,.72)}
+.splash-facts span{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:500;color:rgba(255,255,255,.72);
+  animation:factGlow 5.6s ease-in-out infinite}
+.splash-facts span:nth-child(2){animation-delay:.7s}
+.splash-facts span:nth-child(3){animation-delay:1.4s}
 .scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;
   display:flex;flex-direction:column;align-items:center;gap:8px;
   font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:rgba(255,255,255,.5)}
 .scroll-cue svg{animation:bob 1.9s ease-in-out infinite}
+@keyframes softRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes factGlow{0%,78%,100%{color:rgba(255,255,255,.72)}10%,24%{color:#fff}}
 @keyframes bob{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(5px);opacity:1}}
 @media(max-width:760px){
   .splash{padding:104px 0 88px}
   .splash-facts{margin-top:34px;gap:10px 24px}
   .scroll-cue{display:none}
 }
-@media(prefers-reduced-motion:reduce){.scroll-cue svg{animation:none}}
+@media(prefers-reduced-motion:reduce){.splash h1,.splash p.lede,.splash-actions,.splash-facts span,.scroll-cue svg{animation:none}}
 
 /* nav over the dark splash */
-header.on-dark{background:transparent;box-shadow:none;border-color:transparent;
-  backdrop-filter:none;-webkit-backdrop-filter:none}
+header.on-dark{background:rgba(10,22,40,.94);box-shadow:0 1px 8px rgba(3,10,20,.16);border-color:rgba(255,255,255,.1)}
 header.on-dark .nav-links a{color:rgba(255,255,255,.82)}
 header.on-dark .nav-links a:hover{color:#fff}
 header.on-dark .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3);box-shadow:none}
@@ -160,9 +173,8 @@ header.on-dark .btn-ghost:hover{border-color:rgba(255,255,255,.6);background:rgb
 header.on-dark .btn-primary{background:#fff;color:var(--ink);box-shadow:none}
 header.on-dark .btn-primary:hover{background:#EEF6F5}
 header.on-dark .menu-btn svg{stroke:#fff}
-.logo-on-dark{display:none}
-header.on-dark .logo-on-light{display:none}
-header.on-dark .logo-on-dark{display:block}
+.logo-on-light{display:none}
+.logo-on-dark{display:block}
 @media(max-width:920px){header.on-dark .nav-links.open{background:var(--ink)}
   header.on-dark .nav-links.open a{border-bottom-color:rgba(255,255,255,.1)}}
 
@@ -184,17 +196,25 @@ header.on-dark .logo-on-dark{display:block}
 .trust{border-top:1px solid var(--line);margin-top:84px;padding:26px 0 0}
 .trust-row{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center}
 .trust-item{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--muted);font-weight:500}
-.dot{width:7px;height:7px;border-radius:50%;flex:none}
+.dot{width:7px;height:7px;border-radius:50%;flex:none;animation:dotpulse 3.6s ease-in-out infinite}
+.trust-item:nth-child(2) .dot{animation-delay:.35s}
+.trust-item:nth-child(3) .dot{animation-delay:.7s}
+.trust-item:nth-child(4) .dot{animation-delay:1.05s}
+@keyframes dotpulse{0%,70%,100%{transform:scale(1);box-shadow:0 0 0 rgba(20,184,166,0)}14%{transform:scale(1.55);box-shadow:0 0 0 8px rgba(20,184,166,.13)}}
 
 /* ---------- cards ---------- */
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 @media(max-width:900px){.grid-3{grid-template-columns:1fr}}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:1000px){.grid-4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.grid-4{grid-template-columns:1fr}}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;
   transition:box-shadow .22s ease, transform .22s ease, border-color .22s ease}
-.card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px);border-color:#DCE3EC}
+.card:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px);border-color:#DCE3EC}
 .card h3{margin:18px 0 10px}
 .card p{margin:0;color:var(--muted);font-size:15px;line-height:1.62}
-.ico{width:42px;height:42px;border-radius:11px;display:grid;place-items:center}
+.ico{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;transition:transform .22s ease}
+.card:hover .ico{transform:rotate(-4deg) scale(1.05)}
 
 /* ---------- use cases ---------- */
 .uc{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
@@ -219,8 +239,8 @@ header.on-dark .logo-on-dark{display:block}
 }
 
 /* ---------- steps ---------- */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.step{padding:32px 26px;border-right:1px solid var(--line);position:relative;background:#fff}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.step{padding:30px 22px;border-right:1px solid var(--line);position:relative;background:#fff}
 .step:last-child{border-right:0}
 .step-n{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--indigo);margin-bottom:14px}
 .step h4{font-size:16.5px;margin-bottom:8px}
@@ -265,6 +285,22 @@ header.on-dark .logo-on-dark{display:block}
   .bridge-cap,.bridge-tags{padding-left:20px;padding-right:20px}
 }
 
+/* ---------- product vision ---------- */
+.vision-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.vision-card{border:1px solid var(--line);border-radius:var(--radius);padding:30px;background:#fff;min-height:270px;
+  transition:transform .22s ease, box-shadow .22s ease}
+.vision-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.vision-card.is-now{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.vision-card.is-next{background:#1F8A43;border-color:#1F8A43;color:#fff}
+.vision-card.is-later{background:#E7F7E7;border-color:#CDECCD}
+.vision-card .kicker{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:22px;color:inherit;opacity:.72}
+.vision-card h3{font-size:24px;letter-spacing:-.02em;margin-bottom:6px}
+.vision-card .time{margin:0 0 26px;font-size:15px;color:inherit;opacity:.78}
+.vision-card p:last-child{margin:0;color:inherit;opacity:.82;font-size:15px;line-height:1.65}
+.vision-callout{margin-top:24px;border:1px solid #2C7D3C;border-radius:12px;background:#6F6868;color:#fff;text-align:center;padding:24px 28px}
+.vision-callout strong{display:block;font-size:21px;line-height:1.35;margin-top:8px;font-weight:500}
+@media(max-width:900px){.vision-grid{grid-template-columns:1fr}.vision-card{min-height:auto}}
+
 /* ---------- dark band ---------- */
 .dark-band{background:var(--ink);color:#fff;position:relative;overflow:hidden}
 .dark-band::before{content:"";position:absolute;inset:0;
@@ -274,8 +310,8 @@ header.on-dark .logo-on-dark{display:block}
 .dark-band .lede{color:rgba(255,255,255,.68)}
 .dark-band .eyebrow{color:#8FCDFA}
 .d-card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:28px;
-  transition:background .2s ease, border-color .2s ease}
-.d-card:hover{background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.2)}
+  transition:background .2s ease, border-color .2s ease, transform .22s ease}
+.d-card:hover{background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.2);transform:translateY(-3px)}
 .d-card h3{font-size:17.5px;margin-bottom:9px}
 .d-card p{margin:0;color:rgba(255,255,255,.62);font-size:14.5px;line-height:1.62}
 
@@ -308,9 +344,6 @@ header.on-dark .logo-on-dark{display:block}
 .field input:focus,.field textarea:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 3px rgba(15,118,110,.14)}
 .form-card .btn{width:100%;justify-content:center;margin-top:6px}
 .fineprint{font-size:12.5px;color:var(--muted-2);margin:14px 0 0;line-height:1.55}
-.promise{display:flex;gap:12px;padding:16px;background:var(--teal-l);border-radius:11px;margin-bottom:26px}
-.promise p{margin:0;font-size:14px;color:#0A5F57;line-height:1.55}
-
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--line);padding:44px 0;background:#fff}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
@@ -320,7 +353,7 @@ footer{border-top:1px solid var(--line);padding:44px 0;background:#fff}
 /* ---------- reveal ---------- */
 .rv{opacity:0;transform:translateY(14px);transition:opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1)}
 .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.dot,.btag,.btag i{animation:none}.card:hover,.d-card:hover,.vision-card:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -356,6 +389,7 @@ footer{border-top:1px solid var(--line);padding:44px 0;background:#fff}
       <div class="nav-links" id="navlinks">
         <a href="#sponsors">For sponsors</a>
         <a href="#how">How it works</a>
+        <a href="#vision">Vision</a>
         <a href="#hospitals">For hospitals</a>
         <a href="#governance">Governance</a>
       </div>
@@ -387,21 +421,17 @@ footer{border-top:1px solid var(--line);padding:44px 0;background:#fff}
   <div class="splash-scrim"></div>
 
   <div class="wrap">
-    <span class="splash-eyebrow">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 7v5l3 2"/></svg>
-      Federated analytics platform
-    </span>
-    <h1>Bring the query to the data,<br><em>not the data to the query.</em></h1>
-    <p class="lede">Celato runs governed analyses inside the hospitals that hold the records — clinical notes included. Patient-level data never moves. Only approved evidence comes back.</p>
+    <h1>The question travels.<br><em>The data doesn't.</em></h1>
+    <p class="lede">Celato is building the inference layer for real-world evidence. Pharma asks the question, computation runs inside every connected hospital, and one exact, auditable answer comes back.</p>
     <div class="splash-actions">
       <a class="btn btn-dark" href="#contact">Request a demo <span class="arrow">→</span></a>
       <a class="btn btn-outline-light" href="#problem">See how it works</a>
     </div>
 
     <div class="splash-facts">
-      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>No patient-level data transfer</span>
-      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Custodian approval on every query</span>
-      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Reproducible and fully audited</span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>No patient-record movement</span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Agentic study design in MDQL</span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Exact aggregate answers</span>
     </div>
   </div>
 
@@ -416,20 +446,20 @@ footer{border-top:1px solid var(--line);padding:44px 0;background:#fff}
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <p class="eyebrow">Federated analytics platform</p>
-        <h1 class="h1">Run your study<br>where the data lives.</h1>
-        <p class="lede">Celato executes feasibility, cohort discovery and real-world evidence analyses inside the hospitals that hold the records — clinical notes included. Patient-level data never moves. You get governed, reproducible answers in weeks.</p>
+        <p class="eyebrow">Federated RWE inference layer</p>
+        <h1 class="h1">Real-world evidence without moving the data.</h1>
+        <p class="lede">Celato transforms fragmented medical data into reproducible, auditable, research-grade evidence. Scientists stay in the loop, definitions are versioned, and every result can be traced from question to output.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#contact">Request a demo <span class="arrow">→</span></a>
           <a class="btn btn-ghost" href="#how">See how it works</a>
         </div>
-        <p class="hero-note">No data transfer. No site-by-site export agreements. Full audit trail.</p>
+        <p class="hero-note">10x faster insights. 100% hospital control. Zero risk to patient data.</p>
       </div>
 
       <div>
         <svg viewBox="0 0 520 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="heroT heroD" style="width:100%;height:auto">
-          <title id="heroT">How a Celato query runs</title>
-          <desc id="heroD">A research question is planned by Celato, approved by each hospital, executed locally inside the hospital boundary, and returns aggregate results only.</desc>
+          <title id="heroT">How a Celato inference run works</title>
+          <desc id="heroD">A research question is designed by Celato, compiled into a versioned study definition, executed locally inside hospital boundaries, and returned as exact aggregate evidence only.</desc>
           <defs>
             <filter id="cs" x="-20%" y="-20%" width="140%" height="140%">
               <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0A1628" flood-opacity=".07"/>
@@ -463,8 +493,8 @@ footer{border-top:1px solid var(--line);padding:44px 0;background:#fff}
               <path d="M32 38 H44" stroke="#2DD4BF"/>
             </g>
           </g>
-          <text x="58" y="176" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="#fff">Reproducible query plan</text>
-          <text x="58" y="196" font-family="Inter,sans-serif" font-size="11.5" fill="rgba(255,255,255,.6)">Versioned · policy-checked · audited</text>
+          <text x="58" y="176" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="#fff">Versioned MDQL design</text>
+          <text x="58" y="196" font-family="Inter,sans-serif" font-size="11.5" fill="rgba(255,255,255,.6)">Agentic · reproducible · audited</text>
 
           <rect x="258" y="24" width="246" height="270" rx="16" fill="#F8FAFC" stroke="#DCE3EC" stroke-dasharray="5 4"/>
           <text x="276" y="48" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" fill="#8A97A6" letter-spacing=".9">HOSPITAL BOUNDARY</text>
@@ -536,17 +566,17 @@ footer{border-top:1px solid var(--line);padding:44px 0;background:#fff}
             <animate attributeName="opacity" values="0;.55;0" keyTimes="0;.25;1" dur="2.8s" repeatCount="indefinite" begin="2.6s"/>
           </rect>
           <text x="172" y="352" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" fill="#14B8A6" letter-spacing=".9">RETURNED TO YOU</text>
-          <text x="172" y="372" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#0A1628">Approved aggregate results only</text>
+          <text x="172" y="372" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#0A1628">Exact aggregate answer only</text>
         </svg>
       </div>
     </div>
 
     <div class="trust">
       <div class="trust-row">
-        <span class="trust-item"><span class="dot" style="background:var(--teal)"></span>Piloted at a leading pediatric medical center</span>
-        <span class="trust-item"><span class="dot" style="background:var(--indigo)"></span>No patient-level data transfer</span>
-        <span class="trust-item"><span class="dot" style="background:var(--amber)"></span>Custodian approval on every query</span>
-        <span class="trust-item"><span class="dot" style="background:var(--coral)"></span>Reproducible, fully audited</span>
+        <span class="trust-item"><span class="dot" style="background:var(--teal)"></span>Agentic study design</span>
+        <span class="trust-item"><span class="dot" style="background:var(--indigo)"></span>Federated hospital execution</span>
+        <span class="trust-item"><span class="dot" style="background:var(--amber)"></span>MDQL versioned definitions</span>
+        <span class="trust-item"><span class="dot" style="background:var(--coral)"></span>Auditable exact answers</span>
       </div>
     </div>
   </div>
@@ -556,32 +586,39 @@ footer{border-top:1px solid var(--line);padding:44px 0;background:#fff}
 <section class="section" id="problem">
   <div class="wrap">
     <div class="section-head rv">
-      <p class="eyebrow">The gap</p>
-      <h2 class="h2">The patients you need are in data you can't reach.</h2>
-      <p class="lede">Claims and commercial real-world data sets miss what actually determines eligibility. The records that hold it sit inside hospitals — behind agreements that take longer to negotiate than the study takes to run.</p>
+      <p class="eyebrow">Opportunity &amp; problem</p>
+      <h2 class="h2">The RWE gap is slowing medical innovation.</h2>
+      <p class="lede">Healthcare needs data-driven decisions, but patient data is fragmented, siloed, and impossible to move. The result is real-world evidence that is slower, more expensive, and less complete than modern medicine needs.</p>
     </div>
 
-    <div class="grid-3">
+    <div class="grid-4">
       <div class="card rv">
         <div class="ico" style="background:var(--coral-l)">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>
         </div>
-        <h3 class="h3">Invisible eligibility</h3>
-        <p>Biomarker status, prior lines of therapy and clinical rationale live in notes and reports — not in coded claims. Cohorts built without them are wrong before you start.</p>
+        <h3 class="h3">Fragmented and siloed data</h3>
+        <p>Incomplete study populations lead to missed trial opportunities and flawed evidence before the analysis even begins.</p>
       </div>
       <div class="card rv">
         <div class="ico" style="background:var(--amber-l)">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E08800" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
         </div>
-        <h3 class="h3">Access outlasts the question</h3>
-        <p>Site-by-site data-use agreements run for many months and frequently collapse on privacy grounds. By the time access clears, the decision has been made without the evidence.</p>
+        <h3 class="h3">Local data only</h3>
+        <p>Without a global signal, pharma and regulators are left with blind spots that delay market access and weaken decisions.</p>
       </div>
       <div class="card rv">
         <div class="ico" style="background:var(--indigo-l)">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M19 9l-5 5-4-4-4 4"/></svg>
         </div>
-        <h3 class="h3">Feasibility comes too late</h3>
-        <p>Protocols get committed before anyone knows whether the population exists. Enrollment failure is the most expensive way to discover the answer.</p>
+        <h3 class="h3">Slow and costly access</h3>
+        <p>Traditional data access stretches R&amp;D cycles, drains budgets, and delays therapies that depend on better evidence.</p>
+      </div>
+      <div class="card rv">
+        <div class="ico" style="background:var(--teal-l)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h5l3 8 4-16 3 8h3"/></svg>
+        </div>
+        <h3 class="h3">Delayed, low-quality insights</h3>
+        <p>When access is hard, teams ask simpler questions, produce weaker evidence, and lose opportunities permanently.</p>
       </div>
     </div>
   </div>
@@ -591,27 +628,27 @@ footer{border-top:1px solid var(--line);padding:44px 0;background:#fff}
 <section class="section" id="sponsors" style="background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
   <div class="wrap">
     <div class="section-head rv">
-      <p class="eyebrow">For sponsors</p>
-      <h2 class="h2">Three questions worth asking before you commit.</h2>
-      <p class="lede">Each runs as a governed query inside participating hospitals. You never receive patient-level data, and you never need to.</p>
+      <p class="eyebrow">Solution</p>
+      <h2 class="h2">The new infrastructure for real-world evidence.</h2>
+      <p class="lede">Celato enables fast, scalable generation of high-quality RWE by turning distributed hospital data into reproducible, auditable, research-grade answers.</p>
     </div>
 
     <div class="uc rv">
       <div class="uc-row">
         <div class="uc-copy">
-          <span class="uc-tag" style="background:var(--indigo-l);color:var(--indigo-d)">01 · Feasibility &amp; site selection</span>
-          <h3 class="h3">Know the population exists before you write the protocol.</h3>
-          <p>Define the criteria you actually care about — including ones that only exist in notes. Get counts, characteristics and site distribution back as aggregates.</p>
+          <span class="uc-tag" style="background:var(--indigo-l);color:var(--indigo-d)">01 · Faster insights</span>
+          <h3 class="h3">Ask richer questions across sites in days, not quarters.</h3>
+          <p>Pharma asks a research question in natural language. Celato decomposes it into a study design, then compiles that design into MDQL - a precise, versioned definition that can run across the network.</p>
           <ul class="uc-list">
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Eligible patient counts per site</span></li>
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Which hospitals can realistically enroll</span></li>
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Criteria tested and revised in days, not quarters</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Natural-language questions become structured study logic</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>MDQL makes every definition reproducible</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Criteria can be tested, revised, and rerun quickly</span></li>
           </ul>
-          <a class="link" href="#contact">See a worked feasibility example <span class="arrow">→</span></a>
+          <a class="link" href="#contact">See a worked study example <span class="arrow">→</span></a>
         </div>
         <div class="uc-visual">
           <svg viewBox="0 0 300 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eligible patients by site" style="width:100%;max-width:320px">
-            <text x="0" y="14" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" fill="#8A97A6" letter-spacing=".8">ELIGIBLE PATIENTS BY SITE</text>
+            <text x="0" y="14" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" fill="#8A97A6" letter-spacing=".8">QUERY RESULTS BY NODE</text>
             <g font-family="Inter,sans-serif" font-size="11.5" fill="#5A6B7F">
               <text x="0" y="48">Site A</text><rect x="56" y="38" width="150" height="13" rx="6.5" fill="#0F766E"/><text x="216" y="48" fill="#0A1628" font-weight="600">184</text>
               <text x="0" y="80">Site B</text><rect x="56" y="70" width="112" height="13" rx="6.5" fill="#0D9488"/><text x="216" y="80" fill="#0A1628" font-weight="600">137</text>
@@ -627,50 +664,50 @@ footer{border-top:1px solid var(--line);padding:44px 0;background:#fff}
 
       <div class="uc-row">
         <div class="uc-copy">
-          <span class="uc-tag" style="background:var(--coral-l);color:#C63E2E">02 · Unmet need &amp; indication expansion</span>
-          <h3 class="h3">See how your product is already being used.</h3>
-          <p>Treatment outside the approved label is a signal, not an anomaly. Celato surfaces those patterns systematically — the starting point for label extension and for evidence regulators expect you to have.</p>
+          <span class="uc-tag" style="background:var(--coral-l);color:#C63E2E">02 · Hospital control</span>
+          <h3 class="h3">Run across the network while every hospital keeps control.</h3>
+          <p>Hospital nodes harmonize local EHR schemas, codes, and free text to a canonical clinical model at the source. The query runs locally, under strict governance, and patient records stay put.</p>
           <ul class="uc-list">
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Off-label and unmet-need patterns, surfaced systematically</span></li>
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Pediatric and rare-disease populations others can't see</span></li>
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Clinician-validated before it reaches you</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Structured data and clinical notes are standardized in place</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Each custodian approves what runs and what leaves</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Zero patient-record movement by design</span></li>
           </ul>
-          <a class="link" href="#contact">Request an evidence-signal example <span class="arrow">→</span></a>
+          <a class="link" href="#contact">Discuss the hospital workflow <span class="arrow">→</span></a>
         </div>
         <div class="uc-visual">
-          <svg viewBox="0 0 300 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Approved versus observed use" style="width:100%;max-width:320px">
-            <text x="0" y="14" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" fill="#8A97A6" letter-spacing=".8">LABEL VS. OBSERVED USE</text>
+          <svg viewBox="0 0 300 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Local hospital standardization and governed release" style="width:100%;max-width:320px">
+            <text x="0" y="14" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" fill="#8A97A6" letter-spacing=".8">LOCAL STANDARDIZATION</text>
             <rect x="0" y="30" width="290" height="66" rx="10" fill="#fff" stroke="#E6EAF0"/>
             <rect x="0" y="30" width="4" height="66" rx="2" fill="#0F766E"/>
-            <text x="20" y="54" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#0A1628">Approved indication</text>
-            <text x="20" y="74" font-family="Inter,sans-serif" font-size="11" fill="#8A97A6">On-label population</text>
+            <text x="20" y="54" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#0A1628">Hospital node</text>
+            <text x="20" y="74" font-family="Inter,sans-serif" font-size="11" fill="#8A97A6">EHR schemas, codes, notes</text>
             <g transform="translate(20,82)"><rect width="200" height="8" rx="4" fill="#EEF6F5"/><rect width="200" height="8" rx="4" fill="#0F766E"/></g>
 
             <rect x="0" y="110" width="290" height="82" rx="10" fill="#fff" stroke="#FFD9D3"/>
             <rect x="0" y="110" width="4" height="82" rx="2" fill="#FF6B5A"/>
-            <text x="20" y="134" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#0A1628">Observed off-label pattern</text>
-            <text x="20" y="154" font-family="Inter,sans-serif" font-size="11" fill="#8A97A6">Consistent cohort · documented rationale</text>
+            <text x="20" y="134" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#0A1628">Approved release</text>
+            <text x="20" y="154" font-family="Inter,sans-serif" font-size="11" fill="#8A97A6">Aggregate statistics only</text>
             <g transform="translate(20,162)"><rect width="200" height="8" rx="4" fill="#FFF0EE"/><rect width="74" height="8" rx="4" fill="#FF6B5A"/></g>
-            <text x="20" y="186" font-family="Inter,sans-serif" font-size="10.5" fill="#FF6B5A" font-weight="600">Candidate for indication expansion</text>
+            <text x="20" y="186" font-family="Inter,sans-serif" font-size="10.5" fill="#FF6B5A" font-weight="600">Patient data stays inside</text>
           </svg>
         </div>
       </div>
 
       <div class="uc-row">
         <div class="uc-copy">
-          <span class="uc-tag" style="background:var(--teal-l);color:#0A5F57">03 · Outcomes &amp; safety</span>
-          <h3 class="h3">Longitudinal evidence, across sites, without a transfer.</h3>
-          <p>Effectiveness, discontinuation, adverse events and comparator groups — analyzed where the records live and returned as governed aggregates that hold up in a submission.</p>
+          <span class="uc-tag" style="background:var(--teal-l);color:#0A5F57">03 · Exact evidence</span>
+          <h3 class="h3">Aggregate distributed results into one defensible answer.</h3>
+          <p>Celato combines node results into a mathematically exact answer with a full audit trail, so sponsors can move from slow one-off studies toward continuous evidence.</p>
           <ul class="uc-list">
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Multi-site cohorts without multi-site exports</span></li>
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Post-marketing commitments and safety follow-up</span></li>
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Every query versioned and reproducible on demand</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>One answer across every approved node</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Every definition, run, and output is auditable</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Post-market first, then expansion into core R&amp;D</span></li>
           </ul>
-          <a class="link" href="#contact">Discuss a study design <span class="arrow">→</span></a>
+          <a class="link" href="#contact">Discuss an RWE program <span class="arrow">→</span></a>
         </div>
         <div class="uc-visual">
           <svg viewBox="0 0 300 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Longitudinal outcomes across sites" style="width:100%;max-width:320px">
-            <text x="0" y="14" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" fill="#8A97A6" letter-spacing=".8">LONGITUDINAL FOLLOW-UP</text>
+            <text x="0" y="14" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" fill="#8A97A6" letter-spacing=".8">EXACT AGGREGATE ANSWER</text>
             <g stroke="#F0F3F7" stroke-width="1">
               <line x1="0" y1="40" x2="290" y2="40"/><line x1="0" y1="80" x2="290" y2="80"/>
               <line x1="0" y1="120" x2="290" y2="120"/><line x1="0" y1="160" x2="290" y2="160"/>
@@ -698,43 +735,48 @@ footer{border-top:1px solid var(--line);padding:44px 0;background:#fff}
   <div class="wrap">
     <div class="section-head rv">
       <p class="eyebrow">How it works</p>
-      <h2 class="h2">Governance sits in the path, not around the edge.</h2>
-      <p class="lede">Four steps. The hospital approves before anything runs, and only approved aggregates come back.</p>
+      <h2 class="h2">From question to exact answer.</h2>
+      <p class="lede">The scientist stays in the loop at every step. Every definition is versioned, every hospital keeps control, and every result is auditable.</p>
     </div>
 
     <div class="steps rv">
       <div class="step">
         <div class="step-n">01</div>
-        <h4>Define the question</h4>
-        <p>Population, endpoint and follow-up window become an explicit, versioned query plan.</p>
+        <h4>Ask</h4>
+        <p>Pharma asks the research question in natural language.</p>
       </div>
       <div class="step">
         <div class="step-n">02</div>
-        <h4>Custodian approves</h4>
-        <p>Each hospital reviews the plan against its own policy and approves, scopes or declines it.</p>
+        <h4>Design</h4>
+        <p>Celato's agent decomposes it into a precise study design and MDQL definition.</p>
       </div>
       <div class="step">
         <div class="step-n">03</div>
-        <h4>Execute locally</h4>
-        <p>Computation runs inside the hospital. Structured records and clinical notes are standardized in place.</p>
+        <h4>Standardize</h4>
+        <p>Hospital nodes harmonize schemas, codes, and free text at the source.</p>
       </div>
       <div class="step">
         <div class="step-n">04</div>
-        <h4>Governed results return</h4>
-        <p>Approved aggregates only, with a complete audit trail from question to output.</p>
+        <h4>Execute</h4>
+        <p>The query runs locally at every approved node under strict governance.</p>
+      </div>
+      <div class="step">
+        <div class="step-n">05</div>
+        <h4>Aggregate</h4>
+        <p>Node results combine into one mathematically exact answer with a full audit trail.</p>
       </div>
     </div>
 
     <div class="bridge rv">
       <div class="bridge-head">
-        <h3>A governed bridge between research intent and distributed clinical data.</h3>
+        <h3>The agentic layer turns research intent into governed distributed computation.</h3>
         <span>Live view</span>
       </div>
 
       <div class="bridge-stage">
         <svg viewBox="0 0 1000 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bgT bgD" style="width:100%;height:auto">
-          <title id="bgT">How a research question becomes governed evidence</title>
-          <desc id="bgD">A research question moves from the researcher into Celato's governance and orchestration layer, is approved by each custodian, executes inside the hospital data environment, and returns only approved aggregate output. Patient-level records never leave the hospital boundary.</desc>
+          <title id="bgT">How a research question becomes exact federated evidence</title>
+          <desc id="bgD">A research question moves from the researcher into Celato's agentic design layer, compiles into MDQL, executes inside hospital data environments, and returns exact aggregate output. Patient-level records never leave the hospital boundary.</desc>
 
           <defs>
             <marker id="bar" markerWidth="7" markerHeight="7" refX="5.4" refY="3" orient="auto">
@@ -755,11 +797,11 @@ footer{border-top:1px solid var(--line);padding:44px 0;background:#fff}
           <circle cx="39" cy="204" r="3" fill="#14B8A6"/><text x="52" y="208" font-family="Inter,sans-serif" font-size="12.5" fill="#5A6B7F">Endpoint definition</text>
 
           <rect x="360" y="52" width="280" height="196" rx="14" fill="#F6FBFA" stroke="#CFE4E1"/>
-          <text x="384" y="82" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="#0F766E" letter-spacing="1.1">02 · GOVERNANCE LAYER</text>
-          <text x="384" y="108" font-family="Inter,sans-serif" font-size="15" font-weight="600" fill="#0A1628">Celato orchestration</text>
-          <circle cx="384" cy="144" r="3" fill="#14B8A6"/><text x="397" y="148" font-family="Inter,sans-serif" font-size="12.5" fill="#5A6B7F">Policy checks</text>
-          <circle cx="384" cy="174" r="3" fill="#14B8A6"/><text x="397" y="178" font-family="Inter,sans-serif" font-size="12.5" fill="#5A6B7F">Query planning</text>
-          <circle cx="384" cy="204" r="3" fill="#14B8A6"/><text x="397" y="208" font-family="Inter,sans-serif" font-size="12.5" fill="#5A6B7F">Audit trail</text>
+          <text x="384" y="82" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="#0F766E" letter-spacing="1.1">02 · AGENTIC LAYER</text>
+          <text x="384" y="108" font-family="Inter,sans-serif" font-size="15" font-weight="600" fill="#0A1628">Celato study design</text>
+          <circle cx="384" cy="144" r="3" fill="#14B8A6"/><text x="397" y="148" font-family="Inter,sans-serif" font-size="12.5" fill="#5A6B7F">Question decomposition</text>
+          <circle cx="384" cy="174" r="3" fill="#14B8A6"/><text x="397" y="178" font-family="Inter,sans-serif" font-size="12.5" fill="#5A6B7F">MDQL compilation</text>
+          <circle cx="384" cy="204" r="3" fill="#14B8A6"/><text x="397" y="208" font-family="Inter,sans-serif" font-size="12.5" fill="#5A6B7F">Versioning and audit</text>
 
           <rect x="694" y="38" width="292" height="224" rx="18" fill="none" stroke="#CBD5DF" stroke-dasharray="6 5"/>
           <text x="705" y="30" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#8A97A6" letter-spacing="1.1">CUSTODIAN BOUNDARY</text>
@@ -803,7 +845,7 @@ footer{border-top:1px solid var(--line);padding:44px 0;background:#fff}
             <animate attributeName="opacity" values="0;.5;0" keyTimes="0;.05;.22" dur="6.4s" repeatCount="indefinite" begin="2.4s"/>
           </circle>
 
-          <text x="326" y="138" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#8A97A6" text-anchor="middle">query</text>
+          <text x="326" y="138" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#8A97A6" text-anchor="middle">design</text>
           <text x="672" y="138" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#8A97A6" text-anchor="middle">execute</text>
 
           <text x="840" y="276" font-family="Inter,sans-serif" font-size="11" fill="#8A97A6" text-anchor="middle">Patient-level records never cross this line</text>
@@ -812,21 +854,58 @@ footer{border-top:1px solid var(--line);padding:44px 0;background:#fff}
 
       <p class="bridge-cap">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        Computation is routed to the approved environment, so sensitive records remain inside the hospital boundary. Only the approved aggregate output travels back.
+        The agentic layer is the first two steps: ask and design. Everyone else is building agents over data they had to centralize first; Celato builds them over data that never moves.
       </p>
 
       <div class="bridge-tags">
-        <span class="btag"><i></i>Privacy-first execution</span>
-        <span class="btag"><i></i>Custodian approval</span>
+        <span class="btag"><i></i>Agentic design</span>
+        <span class="btag"><i></i>MDQL</span>
         <span class="btag"><i></i>Standardization</span>
-        <span class="btag"><i></i>Auditability</span>
-        <span class="btag"><i></i>Composability</span>
+        <span class="btag"><i></i>Local execution</span>
+        <span class="btag"><i></i>Exact aggregation</span>
       </div>
     </div>
 
     <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap" class="rv">
-      <a class="btn btn-primary" href="#contact">Walk through a real query <span class="arrow">→</span></a>
+      <a class="btn btn-primary" href="#contact">Walk through a real question <span class="arrow">→</span></a>
       <a class="btn btn-ghost" href="#governance">Read the governance model</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCT VISION ============ -->
+<section class="section" id="vision">
+  <div class="wrap">
+    <div class="section-head rv">
+      <p class="eyebrow">Product vision</p>
+      <h2 class="h2">From network to reasoning layer.</h2>
+      <p class="lede">The network is what Celato is building now. The reasoning layer on top of it is what makes the network defensible - and what makes Celato more than a services business.</p>
+    </div>
+
+    <div class="vision-grid rv">
+      <div class="vision-card is-now">
+        <span class="kicker">Celato 1.0</span>
+        <h3>The Network</h3>
+        <p class="time">Now</p>
+        <p>Production-grade, audit-ready infrastructure for studies defined in MDQL, executed across every connected hospital, and aggregated into one exact result.</p>
+      </div>
+      <div class="vision-card is-next">
+        <span class="kicker">Celato 2.0</span>
+        <h3>Agentic Study Design</h3>
+        <p class="time">Next</p>
+        <p>The scientist asks in natural language. The agent drafts the cohort definition, writes the MDQL, inspects the output, and supports human-in-the-loop revision.</p>
+      </div>
+      <div class="vision-card is-later">
+        <span class="kicker">Celato 3.0</span>
+        <h3>Continuous Evidence</h3>
+        <p class="time">Beyond</p>
+        <p>Standing questions run continuously across the network, so safety and effectiveness signals surface as they emerge rather than at the next study cycle.</p>
+      </div>
+    </div>
+
+    <div class="vision-callout rv">
+      <span>Everyone is building agents over data they had to centralize or individually consent first.</span>
+      <strong>Celato builds them over data that never moves.</strong>
     </div>
   </div>
 </section>
@@ -836,22 +915,22 @@ footer{border-top:1px solid var(--line);padding:44px 0;background:#fff}
   <div class="wrap">
     <div class="section-head rv" style="margin-bottom:44px">
       <p class="eyebrow">For hospitals and data custodians</p>
-      <h2 class="h2" style="color:#fff">Support more research. Give up no control.</h2>
-      <p class="lede">Your data stays inside your boundary. You approve every query and every release. What changes is what your institution can do with the records it already holds.</p>
+      <h2 class="h2" style="color:#fff">Join a research network without giving up control.</h2>
+      <p class="lede">Celato lets hospitals participate in global RWE studies while data stays inside the local boundary. You approve the study definition, the local execution, and the aggregate release.</p>
     </div>
 
     <div class="grid-3">
       <div class="d-card rv">
-        <h3>Answer your own questions faster</h3>
-        <p>Investigators size a cohort or test a hypothesis in days instead of through manual chart review.</p>
+        <h3>Control every run</h3>
+        <p>Each study is scoped, reviewed, and approved against your own policies before computation begins.</p>
       </div>
       <div class="d-card rv">
-        <h3>Become a paid research site</h3>
-        <p>Sponsor-funded studies come to you because the evidence shows your patients qualify — as a research partner, not an unremunerated data source.</p>
+        <h3>Turn local data into research value</h3>
+        <p>Your institution can support sponsor-funded studies as a partner while keeping patient records in place.</p>
       </div>
       <div class="d-card rv">
-        <h3>Join multi-site studies safely</h3>
-        <p>Participate in multi-center research through the federated network without transferring a single patient record.</p>
+        <h3>Connect once, answer many questions</h3>
+        <p>The same governed node can support feasibility, post-market surveillance, safety, and continuous evidence workflows.</p>
       </div>
     </div>
 
@@ -869,7 +948,7 @@ footer{border-top:1px solid var(--line);padding:44px 0;background:#fff}
       <div class="rv">
         <p class="eyebrow">Governance &amp; security</p>
         <h2 class="h2">Built so the answer is defensible.</h2>
-        <p class="lede" style="margin-top:18px">Every constraint here exists because a hospital privacy office asked for it. That is what makes the next hospital say yes.</p>
+        <p class="lede" style="margin-top:18px">Celato is designed for the places where centralization and broad patient consent do not scale. The computation moves to the data, and the evidence that returns is versioned, governed, and auditable.</p>
         <div style="margin-top:26px">
           <a class="btn btn-primary" href="#contact">Request a demo <span class="arrow">→</span></a>
         </div>
@@ -877,23 +956,23 @@ footer{border-top:1px solid var(--line);padding:44px 0;background:#fff}
       <ul class="gov-list rv">
         <li>
           <svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-          <div><strong>No patient-level data transfer</strong><span>Records never leave the custodian environment. Only approved aggregate outputs are returned.</span></div>
+          <div><strong>No patient-record movement</strong><span>Records never leave the custodian environment. Only approved aggregate outputs are returned.</span></div>
         </li>
         <li>
           <svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-          <div><strong>Approval before execution</strong><span>Each institution reviews and approves every query plan against its own policy before anything runs.</span></div>
+          <div><strong>Approval before execution</strong><span>Each institution reviews and approves the study definition against its own policy before anything runs.</span></div>
         </li>
         <li>
           <svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-          <div><strong>Reproducible by design</strong><span>Query logic is versioned. Any result can be regenerated and traced back to the question that produced it.</span></div>
+          <div><strong>Reproducible by design</strong><span>MDQL logic is versioned. Any result can be regenerated and traced back to the question that produced it.</span></div>
         </li>
         <li>
           <svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-          <div><strong>Complete audit trail</strong><span>Question, criteria versions, policy checks, execution and release are all recorded.</span></div>
+          <div><strong>Complete audit trail</strong><span>Question, design versions, policy checks, local execution, aggregation, and release are all recorded.</span></div>
         </li>
         <li>
           <svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-          <div><strong>Data residency respected</strong><span>Execution stays within the jurisdiction and infrastructure the custodian already operates.</span></div>
+          <div><strong>Exact aggregate answers</strong><span>Distributed node results are combined into one mathematically exact answer without exposing patient-level records.</span></div>
         </li>
       </ul>
     </div>
@@ -907,12 +986,8 @@ footer{border-top:1px solid var(--line);padding:44px 0;background:#fff}
       <div class="rv">
         <p class="eyebrow">Get started</p>
         <h2 class="h2">Bring one question.</h2>
-        <p class="lede" style="margin-top:18px">You don't need a data strategy or a signed agreement to start a conversation. Tell us one question you'd ask if access weren't the obstacle, and we'll show you exactly how it would run.</p>
+        <p class="lede" style="margin-top:18px">Tell us the real-world evidence question you would ask if access, privacy, and fragmented data were no longer the obstacle. We'll show how it becomes MDQL, where it runs, and what exact aggregate answer comes back.</p>
 
-        <div class="promise" style="margin-top:28px">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-          <p><strong>What you'll get back within one business day:</strong> a technical overview, a worked example in your therapeutic area, and a straight answer on whether your question is a fit.</p>
-        </div>
       </div>
 
       <form class="form-card rv" id="contactForm" novalidate>
@@ -934,8 +1009,8 @@ footer{border-top:1px solid var(--line);padding:44px 0;background:#fff}
           <input id="org" name="org" type="text" autocomplete="organization">
         </div>
         <div class="field">
-          <label for="msg">The question you'd ask</label>
-          <textarea id="msg" name="msg" placeholder="e.g. How many pediatric patients with a specific mutation and ≥12 months follow-up exist across your network?"></textarea>
+          <label for="msg">The RWE question you'd ask</label>
+          <textarea id="msg" name="msg" placeholder="e.g. How many patients with a specific mutation and 12+ months follow-up exist across approved hospital nodes?"></textarea>
         </div>
         <button class="btn btn-primary" type="submit">Request a demo <span class="arrow">→</span></button>
         <p class="fineprint">Please don't include patient-level information in this form. We'll only use your details to respond to this enquiry.</p>
@@ -960,10 +1035,11 @@ footer{border-top:1px solid var(--line);padding:44px 0;background:#fff}
         </g>
         <text x="90" y="36" font-family="Inter,sans-serif" font-size="27" font-weight="650" letter-spacing="-.7" fill="#0A1628">celato</text>
       </svg>
-      <span class="small">Federated analytics platform</span>
+      <span class="small">Agentic inference over a federated analytics network</span>
     </div>
     <div class="foot-links">
       <a href="#sponsors">For sponsors</a>
+      <a href="#vision">Vision</a>
       <a href="#hospitals">For hospitals</a>
       <a href="#governance">Governance</a>
       <a href="#contact">Contact</a>
